@@ -1,0 +1,388 @@
+{
+  "fx_rate_brl_per_eur": 4.0,
+  "kpis": {
+    "total_orders": 99441,
+    "exact_match_pct": 98.58,
+    "total_expected_brl": 15848243.14,
+    "total_paid_brl": 16008872.12,
+    "net_diff_brl": 160628.98,
+    "material_variances": 229,
+    "temporal_anomalies": 1382,
+    "controls_pass": 5,
+    "controls_warn": 4,
+    "controls_fail": 5,
+    "overall_late_pct": 8.11,
+    "total_direct_exposure_brl": 276634.61,
+    "total_direct_exposure_eur": 69158.65,
+    "operational_gmv_at_risk_brl": 210866.53,
+    "operational_gmv_at_risk_eur": 52716.63
+  },
+  "recon": [
+    {
+      "bucket": "Exact Match",
+      "orders": 98026,
+      "expected_brl": 15692042.17,
+      "paid_brl": 15692042.17,
+      "abs_variance_brl": 0.0,
+      "pct_of_orders": 98.58
+    },
+    {
+      "bucket": "Payment Without Items",
+      "orders": 775,
+      "expected_brl": 0.0,
+      "paid_brl": 162591.95,
+      "abs_variance_brl": 162591.95,
+      "pct_of_orders": 0.78
+    },
+    {
+      "bucket": "Rounding (<=0.05)",
+      "orders": 316,
+      "expected_brl": 115859.3,
+      "paid_brl": 115858.67,
+      "abs_variance_brl": 3.67,
+      "pct_of_orders": 0.32
+    },
+    {
+      "bucket": "Material Variance (>5.00)",
+      "orders": 229,
+      "expected_brl": 35423.78,
+      "paid_brl": 33408.72,
+      "abs_variance_brl": 7734.94,
+      "pct_of_orders": 0.23
+    },
+    {
+      "bucket": "Minor Variance (0.05-5.00)",
+      "orders": 94,
+      "expected_brl": 4774.43,
+      "paid_brl": 4970.61,
+      "abs_variance_brl": 242.86,
+      "pct_of_orders": 0.09
+    },
+    {
+      "bucket": "Items Without Payment",
+      "orders": 1,
+      "expected_brl": 143.46,
+      "paid_brl": 0.0,
+      "abs_variance_brl": 143.46,
+      "pct_of_orders": 0.0
+    }
+  ],
+  "triage_summary": [
+    {
+      "recovery_bucket": "Finance Review",
+      "anomaly_classes": 4,
+      "records": 1466,
+      "exposure_brl": 276388.08,
+      "exposure_eur": 69097.02,
+      "exposure_type": "Direct Cash / Ledger Exposure"
+    },
+    {
+      "recovery_bucket": "Auto-Reconcile",
+      "anomaly_classes": 2,
+      "records": 419,
+      "exposure_brl": 246.53,
+      "exposure_eur": 61.63,
+      "exposure_type": "Direct Cash / Ledger Exposure"
+    },
+    {
+      "recovery_bucket": "Engineering Bug",
+      "anomaly_classes": 3,
+      "records": 2827,
+      "exposure_brl": 210866.53,
+      "exposure_eur": 52716.63,
+      "exposure_type": "Operational GMV at Audit-Trail Risk"
+    }
+  ],
+  "triage_items": [
+    {
+      "anomaly_class": "Payment Without Items (603 unavail, 164 cancel, 8 live)",
+      "recovery_bucket": "Finance Review",
+      "exposure_type": "Direct Cash / Ledger Exposure",
+      "records": 775,
+      "exposure_brl": 162591.95,
+      "exposure_eur": 40647.99,
+      "owner": "Treasury & PSP Ops",
+      "recommended_action": "Match settled payments against refund/chargeback ledger; investigate 8 live orders missing item lines."
+    },
+    {
+      "anomaly_class": "Canceled Orders w/ Settled Payment (excl. PWI overlap)",
+      "recovery_bucket": "Finance Review",
+      "exposure_type": "Direct Cash / Ledger Exposure",
+      "records": 461,
+      "exposure_brl": 105917.73,
+      "exposure_eur": 26479.43,
+      "owner": "Revenue Accounting",
+      "recommended_action": "Verify refund settlement timestamps for 461 canceled orders that retain item lines and positive payments."
+    },
+    {
+      "anomaly_class": "Price / Freight Material Variances (> R$5.00)",
+      "recovery_bucket": "Finance Review",
+      "exposure_type": "Direct Cash / Ledger Exposure",
+      "records": 229,
+      "exposure_brl": 7734.94,
+      "exposure_eur": 1933.73,
+      "owner": "AR / Commercial Finance",
+      "recommended_action": "Reconcile split-payment, voucher discount, and carrier freight surcharges above R$5 materiality threshold."
+    },
+    {
+      "anomaly_class": "Items Without Payment (Uncollected Order)",
+      "recovery_bucket": "Finance Review",
+      "exposure_type": "Direct Cash / Ledger Exposure",
+      "records": 1,
+      "exposure_brl": 143.46,
+      "exposure_eur": 35.87,
+      "owner": "Collections / Billing",
+      "recommended_action": "Audit missing payment capture record for fulfilled item order."
+    },
+    {
+      "anomaly_class": "Rounding (<= R$0.05) & Minor Variances (R$0.05\u2013R$5.00)",
+      "recovery_bucket": "Auto-Reconcile",
+      "exposure_type": "Direct Cash / Ledger Exposure",
+      "records": 410,
+      "exposure_brl": 246.53,
+      "exposure_eur": 61.63,
+      "owner": "Automated GL Rules",
+      "recommended_action": "Post to automated rounding/penny-variance clearing account within R$5 tolerance policy."
+    },
+    {
+      "anomaly_class": "Zero-Value Voucher / Offset Payment Rows (C12)",
+      "recovery_bucket": "Auto-Reconcile",
+      "exposure_type": "Direct Cash / Ledger Exposure",
+      "records": 9,
+      "exposure_brl": 0.0,
+      "exposure_eur": 0.0,
+      "owner": "Automated GL Rules",
+      "recommended_action": "Auto-tag zero-value promotional voucher rows during nightly settlement ingest."
+    },
+    {
+      "anomaly_class": "Broken Lifecycle Timestamps (Shipped < Approved / Deliv < Ship)",
+      "recovery_bucket": "Engineering Bug",
+      "exposure_type": "Operational GMV at Audit-Trail Risk",
+      "records": 1382,
+      "exposure_brl": 209487.61,
+      "exposure_eur": 52371.9,
+      "owner": "Order Platform Eng",
+      "recommended_action": "Enforce UTC monotonic state-machine guards on carrier-handoff and approval webhook ingestion."
+    },
+    {
+      "anomaly_class": "Delivered Status Missing Delivery Timestamp (C08)",
+      "recovery_bucket": "Engineering Bug",
+      "exposure_type": "Operational GMV at Audit-Trail Risk",
+      "records": 8,
+      "exposure_brl": 1378.92,
+      "exposure_eur": 344.73,
+      "owner": "Order Platform Eng",
+      "recommended_action": "Make order_delivered_customer_date mandatory before state transition to delivered."
+    },
+    {
+      "anomaly_class": "Catalog & Review Schema Hygiene (C02/C06/C07)",
+      "recovery_bucket": "Engineering Bug",
+      "exposure_type": "Data Model / BI Reporting Defect",
+      "records": 1437,
+      "exposure_brl": 0.0,
+      "exposure_eur": 0.0,
+      "owner": "Data Engineering",
+      "recommended_action": "Enforce composite PK (review_id, order_id), require product_category_name on SKU publish, backfill EN map."
+    }
+  ],
+  "controls": [
+    {
+      "control_id": "C01",
+      "dimension": "Uniqueness",
+      "check_name": "Duplicate order_id in orders",
+      "defect_count": 0,
+      "status": "PASS",
+      "note": "Unique PK verified"
+    },
+    {
+      "control_id": "C02",
+      "dimension": "Uniqueness",
+      "check_name": "Duplicate review_id in order_reviews",
+      "defect_count": 814,
+      "status": "FAIL",
+      "note": "Review IDs shared across multi-item orders"
+    },
+    {
+      "control_id": "C03",
+      "dimension": "Referential",
+      "check_name": "Orphan order_id in order_items",
+      "defect_count": 0,
+      "status": "PASS",
+      "note": "All items map to valid orders"
+    },
+    {
+      "control_id": "C04",
+      "dimension": "Referential",
+      "check_name": "Orphan order_id in order_payments",
+      "defect_count": 0,
+      "status": "PASS",
+      "note": "All payments map to valid orders"
+    },
+    {
+      "control_id": "C05",
+      "dimension": "Referential",
+      "check_name": "Orphan product_id in order_items",
+      "defect_count": 0,
+      "status": "PASS",
+      "note": "All item SKUs exist in products"
+    },
+    {
+      "control_id": "C06",
+      "dimension": "Completeness",
+      "check_name": "Products missing category name",
+      "defect_count": 610,
+      "status": "FAIL",
+      "note": "Null category reduces BI slicing"
+    },
+    {
+      "control_id": "C07",
+      "dimension": "Completeness",
+      "check_name": "Non-null categories missing EN translation",
+      "defect_count": 13,
+      "status": "WARN",
+      "note": "Translation table gap"
+    },
+    {
+      "control_id": "C08",
+      "dimension": "Status Logic",
+      "check_name": "Delivered orders missing delivery date",
+      "defect_count": 8,
+      "status": "WARN",
+      "note": "Status/timestamp mismatch"
+    },
+    {
+      "control_id": "C09",
+      "dimension": "Status Logic",
+      "check_name": "Canceled orders with settled payment > 0",
+      "defect_count": 622,
+      "status": "FAIL",
+      "note": "Review refund completeness"
+    },
+    {
+      "control_id": "C10",
+      "dimension": "Temporal",
+      "check_name": "Out-of-order lifecycle timestamps",
+      "defect_count": 1382,
+      "status": "FAIL",
+      "note": "Shipped before approved / delivered before shipped"
+    },
+    {
+      "control_id": "C11",
+      "dimension": "Financial",
+      "check_name": "Material payment vs item+freight variance (>R$5)",
+      "defect_count": 229,
+      "status": "FAIL",
+      "note": "Investigate promos, split-pay, or uncaptured fees"
+    },
+    {
+      "control_id": "C12",
+      "dimension": "Range / Value",
+      "check_name": "Zero or negative payment_value rows",
+      "defect_count": 9,
+      "status": "WARN",
+      "note": "Voucher offsets / zero-value entries"
+    },
+    {
+      "control_id": "C13",
+      "dimension": "Range / Outlier",
+      "check_name": "Freight exceeds item price",
+      "defect_count": 4119,
+      "status": "WARN",
+      "note": "Low-ticket shipping economics flag"
+    },
+    {
+      "control_id": "C14",
+      "dimension": "Schema Hygiene",
+      "check_name": "Raw column typo renamed (lenght -> length)",
+      "defect_count": 2,
+      "status": "PASS",
+      "note": "product_name_lenght & description_lenght standardized"
+    }
+  ],
+  "sla_top": [
+    {
+      "customer_state": "AL",
+      "delivered_orders": 397,
+      "late_orders": 95,
+      "avg_delay_days": -8.03,
+      "late_rate_pct": 23.93
+    },
+    {
+      "customer_state": "MA",
+      "delivered_orders": 717,
+      "late_orders": 141,
+      "avg_delay_days": -8.89,
+      "late_rate_pct": 19.67
+    },
+    {
+      "customer_state": "PI",
+      "delivered_orders": 476,
+      "late_orders": 76,
+      "avg_delay_days": -10.63,
+      "late_rate_pct": 15.97
+    },
+    {
+      "customer_state": "CE",
+      "delivered_orders": 1279,
+      "late_orders": 196,
+      "avg_delay_days": -10.11,
+      "late_rate_pct": 15.32
+    },
+    {
+      "customer_state": "SE",
+      "delivered_orders": 335,
+      "late_orders": 51,
+      "avg_delay_days": -9.33,
+      "late_rate_pct": 15.22
+    },
+    {
+      "customer_state": "BA",
+      "delivered_orders": 3256,
+      "late_orders": 457,
+      "avg_delay_days": -10.1,
+      "late_rate_pct": 14.04
+    },
+    {
+      "customer_state": "RJ",
+      "delivered_orders": 12350,
+      "late_orders": 1664,
+      "avg_delay_days": -11.05,
+      "late_rate_pct": 13.47
+    },
+    {
+      "customer_state": "TO",
+      "delivered_orders": 274,
+      "late_orders": 35,
+      "avg_delay_days": -11.44,
+      "late_rate_pct": 12.77
+    },
+    {
+      "customer_state": "PA",
+      "delivered_orders": 946,
+      "late_orders": 117,
+      "avg_delay_days": -13.39,
+      "late_rate_pct": 12.37
+    },
+    {
+      "customer_state": "ES",
+      "delivered_orders": 1995,
+      "late_orders": 244,
+      "avg_delay_days": -9.8,
+      "late_rate_pct": 12.23
+    },
+    {
+      "customer_state": "MS",
+      "delivered_orders": 701,
+      "late_orders": 81,
+      "avg_delay_days": -10.36,
+      "late_rate_pct": 11.55
+    },
+    {
+      "customer_state": "PB",
+      "delivered_orders": 517,
+      "late_orders": 57,
+      "avg_delay_days": -12.6,
+      "late_rate_pct": 11.03
+    }
+  ]
+}

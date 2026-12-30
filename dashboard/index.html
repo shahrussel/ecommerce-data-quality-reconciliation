@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olist — Executive Data Quality &amp; Financial Recovery Command Center</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: rgba(15, 23, 42, 0.08);
+    --blue: #2563eb;
+    --emerald: #059669;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --slate: #475569;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    padding: 28px 20px 44px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  .header {
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 4px;
+  }
+  h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
+  .sub { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
+  .controls-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .seg-ctrl {
+    display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 10px; gap: 3px;
+  }
+  .seg-btn {
+    border: none; background: transparent; padding: 6px 12px; border-radius: 8px;
+    font-size: 0.78rem; font-weight: 600; color: var(--slate); cursor: pointer; transition: all .15s;
+  }
+  .seg-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 20px; }
+  @media (max-width: 1080px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; box-shadow: var(--shadow); transition: transform .15s ease;
+  }
+  .kpi:hover { transform: translateY(-2px); }
+  .kpi-lbl { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 1.44rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+  .accent-blue { color: var(--blue); }
+  .accent-emerald { color: var(--emerald); }
+  .accent-rose { color: var(--rose); }
+  .accent-amber { color: var(--amber); }
+
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .span-12 { grid-column: span 12; }
+  .span-7 { grid-column: span 7; }
+  .span-6 { grid-column: span 6; }
+  .span-5 { grid-column: span 5; }
+  @media (max-width: 960px) { .span-7, .span-6, .span-5 { grid-column: span 12; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; box-shadow: var(--shadow);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h2 { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.015em; color: var(--ink); }
+  .card-note { font-size: 0.78rem; color: var(--muted); }
+
+  .triage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+  @media (max-width: 820px) { .triage-grid { grid-template-columns: 1fr; } }
+  .t-card {
+    border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: #fafbfc;
+    border-top: 3px solid var(--slate);
+  }
+  .t-card.fin { border-top-color: var(--rose); background: #fffafb; }
+  .t-card.auto { border-top-color: var(--emerald); background: #f8fdfb; }
+  .t-card.eng { border-top-color: var(--blue); background: #f8faff; }
+  .t-title { font-size: 0.85rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .t-amt { font-size: 1.4rem; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .t-meta { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+  .t-action { font-size: 0.77rem; color: var(--ink); margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+
+  .pass-meter {
+    display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 2px; margin-bottom: 12px;
+  }
+  .pm-pass { background: var(--emerald); }
+  .pm-warn { background: var(--amber); }
+  .pm-fail { background: var(--rose); }
+  .meter-legend { display: flex; gap: 18px; font-size: 0.8rem; color: var(--slate); margin-bottom: 14px; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #f1f5f9; }
+  th { color: var(--muted); font-size: 0.71rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .badge {
+    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.71rem; font-weight: 700;
+  }
+  .b-PASS { background: #ecfdf5; color: #047857; }
+  .b-WARN { background: #fffbeb; color: #b45309; }
+  .b-FAIL { background: #fff1f2; color: #be123c; }
+  .b-fin { background: #fff1f2; color: #be123c; }
+  .b-auto { background: #ecfdf5; color: #047857; }
+  .b-eng { background: #eff6ff; color: #1d4ed8; }
+
+  .foot { text-align: center; color: var(--muted); font-size: 0.77rem; margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <div class="eyebrow">Internal Audit &amp; Financial Recovery Command Center</div>
+      <h1>Olist Data Quality &amp; Revenue-at-Risk Triage</h1>
+      <div class="sub">8 Relational CSVs (CC BY-NC-SA 4.0) &middot; 99,441 Orders &middot; 14 Automated Controls &middot; Native BRL R$</div>
+    </div>
+    <div class="controls-bar">
+      <div class="seg-ctrl" id="fx-ctrl">
+        <button class="seg-btn active" data-ccy="BRL">BRL (R$)</button>
+        <button class="seg-btn" data-ccy="EUR">EUR (&euro;)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <!-- Actionable Recovery Triage Buckets -->
+    <div class="card span-12">
+      <div class="card-head">
+        <div>
+          <h2>Financial Impact &amp; Recovery Triage Buckets</h2>
+          <div class="card-note">Direct ledger exposure deduplicated across C09/Payment-Without-Items overlap; Engineering Bug shows affected order GMV at audit-trail risk</div>
+        </div>
+        <span class="card-note" id="fx-note"></span>
+      </div>
+      <div class="triage-grid" id="triage-cards"></div>
+      <svg id="waterfall" viewBox="0 0 1040 230" style="width:100%;height:230px;display:block;margin-bottom:14px;"></svg>
+      <table id="triageTbl"></table>
+    </div>
+
+    <!-- Payment Reconciliation & SLA -->
+    <div class="card span-6">
+      <div class="card-head">
+        <h2>Order-Level Payment Reconciliation</h2>
+        <span class="card-note">Items + Freight vs Settled Payments</span>
+      </div>
+      <table id="rTbl"></table>
+    </div>
+
+    <div class="card span-6">
+      <div class="card-head">
+        <h2>Worst Delivery SLA States (&ge;200 Orders)</h2>
+        <span class="card-note">Delivered after estimated date</span>
+      </div>
+      <table id="sTbl"></table>
+    </div>
+
+    <!-- Control Pass Rates & Filterable 14-Control Matrix -->
+    <div class="card span-12">
+      <div class="card-head">
+        <div>
+          <h2>Automated Control Pass Rates (14 Controls)</h2>
+          <div class="card-note">Filter controls by outcome status</div>
+        </div>
+        <div class="seg-ctrl" id="ctrl-filter">
+          <button class="seg-btn active" data-st="ALL">All (14)</button>
+          <button class="seg-btn" data-st="FAIL">Fail</button>
+          <button class="seg-btn" data-st="WARN">Warn</button>
+          <button class="seg-btn" data-st="PASS">Pass</button>
+        </div>
+      </div>
+      <div class="pass-meter" id="pass-meter"></div>
+      <div class="meter-legend" id="meter-legend"></div>
+      <table id="cTbl"></table>
+    </div>
+  </div>
+
+  <div class="foot">Source: <code>data/processed/olist_audit.sqlite</code> &middot; Formatted 6-Tab Workbook: <code>reports/audit_reconciliation_workbook.xlsx</code></div>
+</div>
+
+<script>
+const D = {"fx_rate_brl_per_eur": 4.0, "kpis": {"total_orders": 99441, "exact_match_pct": 98.58, "total_expected_brl": 15848243.14, "total_paid_brl": 16008872.12, "net_diff_brl": 160628.98, "material_variances": 229, "temporal_anomalies": 1382, "controls_pass": 5, "controls_warn": 4, "controls_fail": 5, "overall_late_pct": 8.11, "total_direct_exposure_brl": 276634.61, "total_direct_exposure_eur": 69158.65, "operational_gmv_at_risk_brl": 210866.53, "operational_gmv_at_risk_eur": 52716.63}, "recon": [{"bucket": "Exact Match", "orders": 98026, "expected_brl": 15692042.17, "paid_brl": 15692042.17, "abs_variance_brl": 0.0, "pct_of_orders": 98.58}, {"bucket": "Payment Without Items", "orders": 775, "expected_brl": 0.0, "paid_brl": 162591.95, "abs_variance_brl": 162591.95, "pct_of_orders": 0.78}, {"bucket": "Rounding (<=0.05)", "orders": 316, "expected_brl": 115859.3, "paid_brl": 115858.67, "abs_variance_brl": 3.67, "pct_of_orders": 0.32}, {"bucket": "Material Variance (>5.00)", "orders": 229, "expected_brl": 35423.78, "paid_brl": 33408.72, "abs_variance_brl": 7734.94, "pct_of_orders": 0.23}, {"bucket": "Minor Variance (0.05-5.00)", "orders": 94, "expected_brl": 4774.43, "paid_brl": 4970.61, "abs_variance_brl": 242.86, "pct_of_orders": 0.09}, {"bucket": "Items Without Payment", "orders": 1, "expected_brl": 143.46, "paid_brl": 0.0, "abs_variance_brl": 143.46, "pct_of_orders": 0.0}], "triage_summary": [{"recovery_bucket": "Finance Review", "anomaly_classes": 4, "records": 1466, "exposure_brl": 276388.08, "exposure_eur": 69097.02, "exposure_type": "Direct Cash / Ledger Exposure"}, {"recovery_bucket": "Auto-Reconcile", "anomaly_classes": 2, "records": 419, "exposure_brl": 246.53, "exposure_eur": 61.63, "exposure_type": "Direct Cash / Ledger Exposure"}, {"recovery_bucket": "Engineering Bug", "anomaly_classes": 3, "records": 2827, "exposure_brl": 210866.53, "exposure_eur": 52716.63, "exposure_type": "Operational GMV at Audit-Trail Risk"}], "triage_items": [{"anomaly_class": "Payment Without Items (603 unavail, 164 cancel, 8 live)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 775, "exposure_brl": 162591.95, "exposure_eur": 40647.99, "owner": "Treasury & PSP Ops", "recommended_action": "Match settled payments against refund/chargeback ledger; investigate 8 live orders missing item lines."}, {"anomaly_class": "Canceled Orders w/ Settled Payment (excl. PWI overlap)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 461, "exposure_brl": 105917.73, "exposure_eur": 26479.43, "owner": "Revenue Accounting", "recommended_action": "Verify refund settlement timestamps for 461 canceled orders that retain item lines and positive payments."}, {"anomaly_class": "Price / Freight Material Variances (> R$5.00)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 229, "exposure_brl": 7734.94, "exposure_eur": 1933.73, "owner": "AR / Commercial Finance", "recommended_action": "Reconcile split-payment, voucher discount, and carrier freight surcharges above R$5 materiality threshold."}, {"anomaly_class": "Items Without Payment (Uncollected Order)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 1, "exposure_brl": 143.46, "exposure_eur": 35.87, "owner": "Collections / Billing", "recommended_action": "Audit missing payment capture record for fulfilled item order."}, {"anomaly_class": "Rounding (<= R$0.05) & Minor Variances (R$0.05\u2013R$5.00)", "recovery_bucket": "Auto-Reconcile", "exposure_type": "Direct Cash / Ledger Exposure", "records": 410, "exposure_brl": 246.53, "exposure_eur": 61.63, "owner": "Automated GL Rules", "recommended_action": "Post to automated rounding/penny-variance clearing account within R$5 tolerance policy."}, {"anomaly_class": "Zero-Value Voucher / Offset Payment Rows (C12)", "recovery_bucket": "Auto-Reconcile", "exposure_type": "Direct Cash / Ledger Exposure", "records": 9, "exposure_brl": 0.0, "exposure_eur": 0.0, "owner": "Automated GL Rules", "recommended_action": "Auto-tag zero-value promotional voucher rows during nightly settlement ingest."}, {"anomaly_class": "Broken Lifecycle Timestamps (Shipped < Approved / Deliv < Ship)", "recovery_bucket": "Engineering Bug", "exposure_type": "Operational GMV at Audit-Trail Risk", "records": 1382, "exposure_brl": 209487.61, "exposure_eur": 52371.9, "owner": "Order Platform Eng", "recommended_action": "Enforce UTC monotonic state-machine guards on carrier-handoff and approval webhook ingestion."}, {"anomaly_class": "Delivered Status Missing Delivery Timestamp (C08)", "recovery_bucket": "Engineering Bug", "exposure_type": "Operational GMV at Audit-Trail Risk", "records": 8, "exposure_brl": 1378.92, "exposure_eur": 344.73, "owner": "Order Platform Eng", "recommended_action": "Make order_delivered_customer_date mandatory before state transition to delivered."}, {"anomaly_class": "Catalog & Review Schema Hygiene (C02/C06/C07)", "recovery_bucket": "Engineering Bug", "exposure_type": "Data Model / BI Reporting Defect", "records": 1437, "exposure_brl": 0.0, "exposure_eur": 0.0, "owner": "Data Engineering", "recommended_action": "Enforce composite PK (review_id, order_id), require product_category_name on SKU publish, backfill EN map."}], "controls": [{"control_id": "C01", "dimension": "Uniqueness", "check_name": "Duplicate order_id in orders", "defect_count": 0, "status": "PASS", "note": "Unique PK verified"}, {"control_id": "C02", "dimension": "Uniqueness", "check_name": "Duplicate review_id in order_reviews", "defect_count": 814, "status": "FAIL", "note": "Review IDs shared across multi-item orders"}, {"control_id": "C03", "dimension": "Referential", "check_name": "Orphan order_id in order_items", "defect_count": 0, "status": "PASS", "note": "All items map to valid orders"}, {"control_id": "C04", "dimension": "Referential", "check_name": "Orphan order_id in order_payments", "defect_count": 0, "status": "PASS", "note": "All payments map to valid orders"}, {"control_id": "C05", "dimension": "Referential", "check_name": "Orphan product_id in order_items", "defect_count": 0, "status": "PASS", "note": "All item SKUs exist in products"}, {"control_id": "C06", "dimension": "Completeness", "check_name": "Products missing category name", "defect_count": 610, "status": "FAIL", "note": "Null category reduces BI slicing"}, {"control_id": "C07", "dimension": "Completeness", "check_name": "Non-null categories missing EN translation", "defect_count": 13, "status": "WARN", "note": "Translation table gap"}, {"control_id": "C08", "dimension": "Status Logic", "check_name": "Delivered orders missing delivery date", "defect_count": 8, "status": "WARN", "note": "Status/timestamp mismatch"}, {"control_id": "C09", "dimension": "Status Logic", "check_name": "Canceled orders with settled payment > 0", "defect_count": 622, "status": "FAIL", "note": "Review refund completeness"}, {"control_id": "C10", "dimension": "Temporal", "check_name": "Out-of-order lifecycle timestamps", "defect_count": 1382, "status": "FAIL", "note": "Shipped before approved / delivered before shipped"}, {"control_id": "C11", "dimension": "Financial", "check_name": "Material payment vs item+freight variance (>R$5)", "defect_count": 229, "status": "FAIL", "note": "Investigate promos, split-pay, or uncaptured fees"}, {"control_id": "C12", "dimension": "Range / Value", "check_name": "Zero or negative payment_value rows", "defect_count": 9, "status": "WARN", "note": "Voucher offsets / zero-value entries"}, {"control_id": "C13", "dimension": "Range / Outlier", "check_name": "Freight exceeds item price", "defect_count": 4119, "status": "WARN", "note": "Low-ticket shipping economics flag"}, {"control_id": "C14", "dimension": "Schema Hygiene", "check_name": "Raw column typo renamed (lenght -> length)", "defect_count": 2, "status": "PASS", "note": "product_name_lenght & description_lenght standardized"}], "sla_top": [{"customer_state": "AL", "delivered_orders": 397, "late_orders": 95, "avg_delay_days": -8.03, "late_rate_pct": 23.93}, {"customer_state": "MA", "delivered_orders": 717, "late_orders": 141, "avg_delay_days": -8.89, "late_rate_pct": 19.67}, {"customer_state": "PI", "delivered_orders": 476, "late_orders": 76, "avg_delay_days": -10.63, "late_rate_pct": 15.97}, {"customer_state": "CE", "delivered_orders": 1279, "late_orders": 196, "avg_delay_days": -10.11, "late_rate_pct": 15.32}, {"customer_state": "SE", "delivered_orders": 335, "late_orders": 51, "avg_delay_days": -9.33, "late_rate_pct": 15.22}, {"customer_state": "BA", "delivered_orders": 3256, "late_orders": 457, "avg_delay_days": -10.1, "late_rate_pct": 14.04}, {"customer_state": "RJ", "delivered_orders": 12350, "late_orders": 1664, "avg_delay_days": -11.05, "late_rate_pct": 13.47}, {"customer_state": "TO", "delivered_orders": 274, "late_orders": 35, "avg_delay_days": -11.44, "late_rate_pct": 12.77}, {"customer_state": "PA", "delivered_orders": 946, "late_orders": 117, "avg_delay_days": -13.39, "late_rate_pct": 12.37}, {"customer_state": "ES", "delivered_orders": 1995, "late_orders": 244, "avg_delay_days": -9.8, "late_rate_pct": 12.23}, {"customer_state": "MS", "delivered_orders": 701, "late_orders": 81, "avg_delay_days": -10.36, "late_rate_pct": 11.55}, {"customer_state": "PB", "delivered_orders": 517, "late_orders": 57, "avg_delay_days": -12.6, "late_rate_pct": 11.03}]};
+const K = D.kpis;
+let ccy = "BRL";
+let ctrlFilter = "ALL";
+
+const fmtMoney = (brlVal) => {
+  const v = ccy === "BRL" ? brlVal : brlVal / D.fx_rate_brl_per_eur;
+  const sym = ccy === "BRL" ? "R$" : "€";
+  return sym + Math.round(v).toLocaleString("en-US");
+};
+const fmtMoney2 = (brlVal) => {
+  const v = ccy === "BRL" ? brlVal : brlVal / D.fx_rate_brl_per_eur;
+  const sym = ccy === "BRL" ? "R$" : "€";
+  return sym + Number(v).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+};
+
+function renderAll() {
+  document.getElementById("fx-note").textContent =
+    ccy === "BRL" ? "Displaying native Brazilian Real (BRL R$)" : `Displaying EUR equivalent at 2017–2018 ECB midpoint (1 EUR = ${D.fx_rate_brl_per_eur.toFixed(2)} BRL)`;
+
+  const passPct = ((K.controls_pass / 14) * 100).toFixed(1);
+  document.getElementById("kpis").innerHTML = [
+    ["Orders Audited", K.total_orders.toLocaleString(), "Zero dropped records", ""],
+    ["Exact Ledger Match", K.exact_match_pct.toFixed(2) + "%", "Items + Freight = Paid", "accent-emerald"],
+    ["Direct Cash at Risk", fmtMoney(K.total_direct_exposure_brl), "Deduplicated finance + auto", "accent-rose"],
+    ["Audit-Trail GMV Risk", fmtMoney(K.operational_gmv_at_risk_brl), "Broken timestamps / status", "accent-blue"],
+    ["Control Pass Rate", `${K.controls_pass} / 14 (${passPct}%)`, `${K.controls_warn} WARN · ${K.controls_fail} FAIL`, "accent-amber"],
+    ["Delivery SLA Late Rate", K.overall_late_pct.toFixed(2) + "%", `Net Ledger Diff ${fmtMoney(K.net_diff_brl)}`, "accent-amber"],
+  ].map(([l, v, s, cls]) => `
+    <div class="kpi">
+      <div class="kpi-lbl">${l}</div>
+      <div class="kpi-val ${cls}">${v}</div>
+      <div class="kpi-sub">${s}</div>
+    </div>`).join("");
+
+  // Triage Bucket Cards
+  const metaMap = {
+    "Finance Review": ["fin", "b-fin", "PSP / refund ledger verification & manual write-off sign-off"],
+    "Auto-Reconcile": ["auto", "b-auto", "Automated GL rounding tolerance (<= R$5) & voucher clearing rules"],
+    "Engineering Bug": ["eng", "b-eng", "Upstream timestamp ordering guards & catalog/review schema fixes"],
+  };
+  document.getElementById("triage-cards").innerHTML = D.triage_summary.map(t => {
+    const [cls, bcls, action] = metaMap[t.recovery_bucket] || ["", "b-eng", ""];
+    return `
+      <div class="t-card ${cls}">
+        <div class="t-title"><span>${t.recovery_bucket}</span><span class="badge ${bcls}">${t.records.toLocaleString()} items</span></div>
+        <div class="t-amt">${fmtMoney(t.exposure_brl)}</div>
+        <div class="t-meta">${t.exposure_type} &middot; ${t.anomaly_classes} anomaly class(es)</div>
+        <div class="t-action"><strong>Playbook:</strong> ${action}</div>
+      </div>`;
+  }).join("");
+
+  // Horizontal Revenue-at-Risk Bar Chart (SVG)
+  (() => {
+    const items = D.triage_items.filter(i => i.exposure_brl > 0).sort((a, b) => b.exposure_brl - a.exposure_brl);
+    const maxV = Math.max(...items.map(i => i.exposure_brl)) * 1.18;
+    const W = 1040, rowH = 32, pL = 290, pR = 120, pT = 10, H = pT + items.length * rowH + 14;
+    const cw = W - pL - pR;
+    const colMap = { "Finance Review": "#e11d48", "Auto-Reconcile": "#059669", "Engineering Bug": "#2563eb" };
+    let svg = "";
+    items.forEach((it, idx) => {
+      const y = pT + idx * rowH;
+      const bw = Math.max(3, (it.exposure_brl / maxV) * cw);
+      const col = colMap[it.recovery_bucket] || "#475569";
+      svg += `<text x="${pL - 10}" y="${y + 17}" font-size="11.5" text-anchor="end" fill="#0f172a" font-weight="500">${it.anomaly_class}</text>`;
+      svg += `<rect x="${pL}" y="${y + 5}" width="${bw.toFixed(1)}" height="18" rx="4" fill="${col}" opacity="0.88"><title>${it.anomaly_class} (${it.recovery_bucket}): ${fmtMoney2(it.exposure_brl)} across ${it.records.toLocaleString()} records</title></rect>`;
+      svg += `<text x="${(pL + bw + 8).toFixed(1)}" y="${y + 18}" font-size="11" font-weight="700" fill="#0f172a">${fmtMoney(it.exposure_brl)} <tspan fill="#64748b" font-weight="400">(${it.records.toLocaleString()})</tspan></text>`;
+    });
+    const el = document.getElementById("waterfall");
+    el.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    el.style.height = `${H}px`;
+    el.innerHTML = svg;
+  })();
+
+  // Detailed Triage Table
+  const bMap = { "Finance Review": "b-fin", "Auto-Reconcile": "b-auto", "Engineering Bug": "b-eng" };
+  document.getElementById("triageTbl").innerHTML =
+    `<tr><th>Anomaly Class</th><th>Recovery Bucket</th><th>Exposure Basis</th><th class="num">Records</th><th class="num">Amount at Risk</th><th>Owner &amp; Action</th></tr>` +
+    D.triage_items.map(it => `
+      <tr>
+        <td><strong>${it.anomaly_class}</strong></td>
+        <td><span class="badge ${bMap[it.recovery_bucket]}">${it.recovery_bucket}</span></td>
+        <td>${it.exposure_type}</td>
+        <td class="num">${it.records.toLocaleString()}</td>
+        <td class="num"><strong>${fmtMoney2(it.exposure_brl)}</strong></td>
+        <td>${it.owner}: ${it.recommended_action}</td>
+      </tr>`).join("");
+
+  // Reconciliation Table
+  document.getElementById("rTbl").innerHTML =
+    `<tr><th>Bucket</th><th class="num">Orders</th><th class="num">Share</th><th class="num">Abs Variance</th></tr>` +
+    D.recon.map(r => `
+      <tr>
+        <td>${r.bucket}</td>
+        <td class="num">${r.orders.toLocaleString()}</td>
+        <td class="num">${r.pct_of_orders.toFixed(2)}%</td>
+        <td class="num"><strong>${fmtMoney2(r.abs_variance_brl)}</strong></td>
+      </tr>`).join("");
+
+  // SLA Table
+  document.getElementById("sTbl").innerHTML =
+    `<tr><th>State</th><th class="num">Delivered</th><th class="num">Late %</th><th class="num">Avg Delta (d)</th></tr>` +
+    D.sla_top.slice(0, 8).map(s => `
+      <tr>
+        <td><strong>${s.customer_state}</strong></td>
+        <td class="num">${s.delivered_orders.toLocaleString()}</td>
+        <td class="num accent-rose"><strong>${s.late_rate_pct.toFixed(1)}%</strong></td>
+        <td class="num">${s.avg_delay_days}</td>
+      </tr>`).join("");
+
+  // Control Pass Meter + Filterable Table
+  document.getElementById("pass-meter").innerHTML = `
+    <div class="pm-pass" style="width:${(K.controls_pass/14*100).toFixed(1)}%"></div>
+    <div class="pm-warn" style="width:${(K.controls_warn/14*100).toFixed(1)}%"></div>
+    <div class="pm-fail" style="width:${(K.controls_fail/14*100).toFixed(1)}%"></div>`;
+  document.getElementById("meter-legend").innerHTML = `
+    <span><span class="dot" style="background:#059669"></span><strong>${K.controls_pass} PASS</strong> (${(K.controls_pass/14*100).toFixed(0)}%)</span>
+    <span><span class="dot" style="background:#d97706"></span><strong>${K.controls_warn} WARN</strong> (${(K.controls_warn/14*100).toFixed(0)}%)</span>
+    <span><span class="dot" style="background:#e11d48"></span><strong>${K.controls_fail} FAIL</strong> (${(K.controls_fail/14*100).toFixed(0)}%)</span>`;
+
+  const rows = ctrlFilter === "ALL" ? D.controls : D.controls.filter(c => c.status === ctrlFilter);
+  document.getElementById("cTbl").innerHTML =
+    `<tr><th>ID</th><th>Dimension</th><th>Control Check</th><th class="num">Defects</th><th>Status</th><th>Audit Note</th></tr>` +
+    rows.map(c => `
+      <tr>
+        <td><code>${c.control_id}</code></td>
+        <td>${c.dimension}</td>
+        <td>${c.check_name}</td>
+        <td class="num">${c.defect_count.toLocaleString()}</td>
+        <td><span class="badge b-${c.status}">${c.status}</span></td>
+        <td>${c.note}</td>
+      </tr>`).join("");
+}
+
+document.querySelectorAll("#fx-ctrl button").forEach(b => {
+  b.onclick = () => {
+    ccy = b.dataset.ccy;
+    document.querySelectorAll("#fx-ctrl button").forEach(x => x.classList.toggle("active", x === b));
+    renderAll();
+  };
+});
+document.querySelectorAll("#ctrl-filter button").forEach(b => {
+  b.onclick = () => {
+    ctrlFilter = b.dataset.st;
+    document.querySelectorAll("#ctrl-filter button").forEach(x => x.classList.toggle("active", x === b));
+    renderAll();
+  };
+});
+
+renderAll();
+</script>
+</body>
+</html>

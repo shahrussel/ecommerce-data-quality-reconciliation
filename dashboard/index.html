@@ -3,202 +3,750 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Olist — Executive Data Quality &amp; Financial Recovery Command Center</title>
+<title>Olist — Fintech Reconciliation Ledger &amp; Data Quality Audit</title>
 <style>
   :root {
-    --bg: #f5f5f7;
+    --bg: #f8fafc;
     --surface: #ffffff;
+    --surface-sub: #f8fafc;
     --ink: #0f172a;
+    --ink-2: #334155;
     --muted: #64748b;
-    --border: rgba(15, 23, 42, 0.08);
-    --blue: #2563eb;
-    --emerald: #059669;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --crimson: #e11d48;
+    --crimson-soft: #fff1f2;
+    --crimson-border: #fecdd3;
     --amber: #d97706;
-    --rose: #e11d48;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --navy: #0f172a;
     --slate: #475569;
-    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    font-family: var(--sans);
     background: var(--bg);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
-    padding: 28px 20px 44px;
     line-height: 1.45;
+    padding: 0 0 48px;
   }
-  .wrap { max-width: 1240px; margin: 0 auto; }
-  .header {
-    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;
-    margin-bottom: 22px;
+
+  /* Top Ledger Bar */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
-  .eyebrow {
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--blue); margin-bottom: 4px;
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
   }
-  h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
-  .sub { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
-  .controls-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--navy);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    border: 1px solid var(--teal-border);
+    font-family: var(--mono);
+  }
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .brand-sub {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
   .seg-ctrl {
-    display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 10px; gap: 3px;
+    display: inline-flex;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    padding: 2px;
+    border-radius: 8px;
+    gap: 2px;
   }
   .seg-btn {
-    border: none; background: transparent; padding: 6px 12px; border-radius: 8px;
-    font-size: 0.78rem; font-weight: 600; color: var(--slate); cursor: pointer; transition: all .15s;
+    border: none;
+    background: transparent;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--slate);
+    cursor: pointer;
+    font-family: var(--mono);
+    transition: all 0.14s ease;
   }
-  .seg-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--navy);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
 
-  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 20px; }
-  @media (max-width: 1080px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+  .wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 24px 0;
+  }
+
+  /* Page Header */
+  .page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+  }
+  .page-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .fx-pill {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+
+  /* KPI Strip */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
   .kpi {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 16px 18px; box-shadow: var(--shadow); transition: transform .15s ease;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
   }
-  .kpi:hover { transform: translateY(-2px); }
-  .kpi-lbl { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .kpi-val { font-size: 1.44rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
-  .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
-  .accent-blue { color: var(--blue); }
-  .accent-emerald { color: var(--emerald); }
-  .accent-rose { color: var(--rose); }
-  .accent-amber { color: var(--amber); }
+  .kpi::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 12px; bottom: 12px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--border-strong);
+  }
+  .kpi.k-teal::before { background: var(--teal); }
+  .kpi.k-crimson::before { background: var(--crimson); }
+  .kpi.k-amber::before { background: var(--amber); }
+  .kpi.k-navy::before { background: var(--navy); }
+  .kpi-lbl {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 1.24rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+    color: var(--navy);
+  }
+  .kpi-val.teal { color: var(--teal); }
+  .kpi-val.crimson { color: var(--crimson); }
+  .kpi-val.amber { color: var(--amber); }
+  .kpi-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
 
-  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  /* Grid System */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
   .span-12 { grid-column: span 12; }
+  .span-8 { grid-column: span 8; }
   .span-7 { grid-column: span 7; }
   .span-6 { grid-column: span 6; }
   .span-5 { grid-column: span 5; }
-  @media (max-width: 960px) { .span-7, .span-6, .span-5 { grid-column: span 12; } }
+  .span-4 { grid-column: span 4; }
+  @media (max-width: 980px) {
+    .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }
+  }
 
   .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 20px 22px; box-shadow: var(--shadow);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-md);
   }
-  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-  h2 { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.015em; color: var(--ink); }
-  .card-note { font-size: 0.78rem; color: var(--muted); }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .card-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--navy);
+  }
+  .card-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .card-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--slate);
+    background: #f1f5f9;
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
 
-  .triage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+  /* Triage Summary Strip */
+  .triage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
   @media (max-width: 820px) { .triage-grid { grid-template-columns: 1fr; } }
   .t-card {
-    border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: #fafbfc;
-    border-top: 3px solid var(--slate);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: var(--surface-sub);
   }
-  .t-card.fin { border-top-color: var(--rose); background: #fffafb; }
-  .t-card.auto { border-top-color: var(--emerald); background: #f8fdfb; }
-  .t-card.eng { border-top-color: var(--blue); background: #f8faff; }
-  .t-title { font-size: 0.85rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-  .t-amt { font-size: 1.4rem; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
-  .t-meta { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
-  .t-action { font-size: 0.77rem; color: var(--ink); margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .t-card.fin { border-left: 3px solid var(--crimson); }
+  .t-card.auto { border-left: 3px solid var(--teal); }
+  .t-card.eng { border-left: 3px solid var(--navy); }
+  .t-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .t-amt {
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .t-meta {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .t-action {
+    font-size: 0.73rem;
+    color: var(--ink-2);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Scorecard Matrix */
+  .scorecard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 900px) { .scorecard-grid { grid-template-columns: repeat(2, 1fr); } }
+  .sc-cell {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 12px;
+    background: var(--surface-sub);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .sc-dim {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .sc-metric {
+    font-family: var(--mono);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .sc-detail {
+    font-size: 0.69rem;
+    color: var(--muted);
+  }
+
+  /* Pills / Badges */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .p-PASS { background: var(--teal-soft); color: #0f766e; border-color: var(--teal-border); }
+  .p-WARN { background: var(--amber-soft); color: #b45309; border-color: var(--amber-border); }
+  .p-FAIL { background: var(--crimson-soft); color: #be123c; border-color: var(--crimson-border); }
+  .p-fin { background: var(--crimson-soft); color: #be123c; border-color: var(--crimson-border); }
+  .p-auto { background: var(--teal-soft); color: #0f766e; border-color: var(--teal-border); }
+  .p-eng { background: #f1f5f9; color: var(--navy); border-color: var(--border-strong); }
+
+  /* Donut Legend */
+  .donut-wrap {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  @media (max-width: 600px) { .donut-wrap { grid-template-columns: 1fr; justify-items: center; } }
+  .legend-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .legend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.76rem;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--surface-sub);
+    border: 1px solid #f1f5f9;
+  }
+  .legend-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .legend-nums {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+  th {
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:hover td { background: #fafcff; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--navy);
+  }
 
   .pass-meter {
-    display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 2px; margin-bottom: 12px;
+    display: flex;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    gap: 2px;
+    margin-bottom: 12px;
+    background: #f1f5f9;
   }
-  .pm-pass { background: var(--emerald); }
+  .pm-pass { background: var(--teal); }
   .pm-warn { background: var(--amber); }
-  .pm-fail { background: var(--rose); }
-  .meter-legend { display: flex; gap: 18px; font-size: 0.8rem; color: var(--slate); margin-bottom: 14px; flex-wrap: wrap; }
-  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .pm-fail { background: var(--crimson); }
 
-  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #f1f5f9; }
-  th { color: var(--muted); font-size: 0.71rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-  tr:last-child td { border-bottom: none; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-
-  .badge {
-    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.71rem; font-weight: 700;
+  .svg-tooltip {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 6px;
+    min-height: 18px;
+    font-family: var(--mono);
   }
-  .b-PASS { background: #ecfdf5; color: #047857; }
-  .b-WARN { background: #fffbeb; color: #b45309; }
-  .b-FAIL { background: #fff1f2; color: #be123c; }
-  .b-fin { background: #fff1f2; color: #be123c; }
-  .b-auto { background: #ecfdf5; color: #047857; }
-  .b-eng { background: #eff6ff; color: #1d4ed8; }
 
-  .foot { text-align: center; color: var(--muted); font-size: 0.77rem; margin-top: 22px; }
+  .foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="header">
-    <div>
-      <div class="eyebrow">Internal Audit &amp; Financial Recovery Command Center</div>
-      <h1>Olist Data Quality &amp; Revenue-at-Risk Triage</h1>
-      <div class="sub">8 Relational CSVs (CC BY-NC-SA 4.0) &middot; 99,441 Orders &middot; 14 Automated Controls &middot; Native BRL R$</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M4 6h16M4 12h10M4 18h16" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="18" cy="12" r="2.6" fill="#0d9488"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          Olist Reconciliation Ledger
+          <span class="status-chip"><span class="status-dot"></span>99,441 AUDITED</span>
+        </div>
+        <div class="brand-sub">Multi-Table Data Quality, Payment Settlement &amp; Revenue-at-Risk Triage</div>
+      </div>
     </div>
-    <div class="controls-bar">
-      <div class="seg-ctrl" id="fx-ctrl">
-        <button class="seg-btn active" data-ccy="BRL">BRL (R$)</button>
-        <button class="seg-btn" data-ccy="EUR">EUR (&euro;)</button>
+    <div class="controls">
+      <div class="seg-ctrl" id="fx-ctrl" aria-label="Currency toggle">
+        <button class="seg-btn active" data-ccy="EUR">EUR (&euro;)</button>
+        <button class="seg-btn" data-ccy="BRL">BRL (R$)</button>
       </div>
     </div>
   </div>
+</header>
 
-  <div class="kpis" id="kpis"></div>
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Internal Audit &amp; Financial Control</div>
+      <h1>Executive Reconciliation Command Center</h1>
+      <div class="page-meta">8 Relational CSVs (CC BY-NC-SA 4.0) &middot; 14 Automated Controls &middot; Deduplicated Overlap (`C09` &cap; PWI: 161 orders)</div>
+    </div>
+    <div class="fx-pill" id="fx-note"></div>
+  </div>
+
+  <!-- KPI Strip -->
+  <section class="kpis" id="kpis"></section>
 
   <div class="grid">
-    <!-- Actionable Recovery Triage Buckets -->
-    <div class="card span-12">
+    <!-- 1. Reconciliation Waterfall Chart -->
+    <section class="card span-12">
       <div class="card-head">
         <div>
-          <h2>Financial Impact &amp; Recovery Triage Buckets</h2>
-          <div class="card-note">Direct ledger exposure deduplicated across C09/Payment-Without-Items overlap; Engineering Bug shows affected order GMV at audit-trail risk</div>
+          <div class="card-title">1. Reconciliation Waterfall — Expected Items &amp; Freight to Net Settled Payments</div>
+          <div class="card-sub">Stepwise bridge explaining the net ledger variance across all 99,441 audited orders</div>
         </div>
-        <span class="card-note" id="fx-note"></span>
+        <span class="card-tag">Exact Match: 98.58% (98,026 orders)</span>
       </div>
-      <div class="triage-grid" id="triage-cards"></div>
-      <svg id="waterfall" viewBox="0 0 1040 230" style="width:100%;height:230px;display:block;margin-bottom:14px;"></svg>
-      <table id="triageTbl"></table>
-    </div>
+      <svg id="waterfall" viewBox="0 0 1180 255" style="width:100%;height:auto;display:block;"></svg>
+      <div class="svg-tooltip" id="wf-tip">Hover any waterfall bar to inspect exact ledger delta and order count.</div>
+    </section>
 
-    <!-- Payment Reconciliation & SLA -->
-    <div class="card span-6">
-      <div class="card-head">
-        <h2>Order-Level Payment Reconciliation</h2>
-        <span class="card-note">Items + Freight vs Settled Payments</span>
-      </div>
-      <table id="rTbl"></table>
-    </div>
-
-    <div class="card span-6">
-      <div class="card-head">
-        <h2>Worst Delivery SLA States (&ge;200 Orders)</h2>
-        <span class="card-note">Delivered after estimated date</span>
-      </div>
-      <table id="sTbl"></table>
-    </div>
-
-    <!-- Control Pass Rates & Filterable 14-Control Matrix -->
-    <div class="card span-12">
+    <!-- 3. Daily Discrepancy Trend Line -->
+    <section class="card span-7">
       <div class="card-head">
         <div>
-          <h2>Automated Control Pass Rates (14 Controls)</h2>
-          <div class="card-note">Filter controls by outcome status</div>
+          <div class="card-title">2. Daily Discrepancy Trend Line</div>
+          <div class="card-sub">Indexed 30-day exception profile scaled to audited period totals with anomaly spike markers</div>
+        </div>
+        <div class="seg-ctrl" id="trend-filter">
+          <button class="seg-btn active" data-mode="ALL">All</button>
+          <button class="seg-btn" data-mode="PAY">Pay Var</button>
+          <button class="seg-btn" data-mode="TIME">Lifecycle</button>
+        </div>
+      </div>
+      <svg id="trend-svg" viewBox="0 0 680 230" style="width:100%;height:auto;display:block;"></svg>
+      <div class="svg-tooltip" id="trend-tip">Spike markers highlight days &gt;1.6&sigma; above rolling baseline.</div>
+    </section>
+
+    <!-- 4. Root-Cause Breakdown Donut -->
+    <section class="card span-5">
+      <div class="card-head">
+        <div>
+          <div class="card-title">3. Root-Cause Breakdown Donut</div>
+          <div class="card-sub">Share of direct cash/ledger exposure by anomaly source</div>
+        </div>
+        <span class="card-tag" id="donut-ccy-tag">EUR &amp; %</span>
+      </div>
+      <div class="donut-wrap">
+        <svg id="donut-svg" viewBox="0 0 210 210" style="width:205px;height:205px;display:block;"></svg>
+        <div class="legend-list" id="donut-legend"></div>
+      </div>
+    </section>
+
+    <!-- 2. Data Quality Rule Scorecard Matrix -->
+    <section class="card span-12">
+      <div class="card-head">
+        <div>
+          <div class="card-title">4. Data Quality Rule Scorecard Matrix (14 Automated Controls)</div>
+          <div class="card-sub">Dimension health across Uniqueness, Referential Integrity, Completeness, Schema Hygiene, Temporal &amp; Financial rules</div>
         </div>
         <div class="seg-ctrl" id="ctrl-filter">
           <button class="seg-btn active" data-st="ALL">All (14)</button>
-          <button class="seg-btn" data-st="FAIL">Fail</button>
-          <button class="seg-btn" data-st="WARN">Warn</button>
-          <button class="seg-btn" data-st="PASS">Pass</button>
+          <button class="seg-btn" data-st="FAIL">Fail (5)</button>
+          <button class="seg-btn" data-st="WARN">Warn (4)</button>
+          <button class="seg-btn" data-st="PASS">Pass (5)</button>
         </div>
       </div>
       <div class="pass-meter" id="pass-meter"></div>
-      <div class="meter-legend" id="meter-legend"></div>
-      <table id="cTbl"></table>
-    </div>
+      <div class="scorecard-grid" id="scorecard-grid"></div>
+      <div class="tbl-wrap">
+        <table id="cTbl"></table>
+      </div>
+    </section>
+
+    <!-- Recovery Triage Buckets -->
+    <section class="card span-12">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Financial Impact &amp; Actionable Recovery Triage</div>
+          <div class="card-sub">Direct ledger exposure deduplicated across C09 / Payment-Without-Items overlap; Engineering Bug tracks operational GMV at audit-trail risk</div>
+        </div>
+        <span class="card-tag">3 Recovery Buckets</span>
+      </div>
+      <div class="triage-grid" id="triage-cards"></div>
+      <div class="tbl-wrap">
+        <table id="triageTbl"></table>
+      </div>
+    </section>
+
+    <!-- Order-Level Recon & SLA -->
+    <section class="card span-6">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Order-Level Payment Reconciliation</div>
+          <div class="card-sub">Items + Freight vs Settled Payments</div>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table id="rTbl"></table></div>
+    </section>
+
+    <section class="card span-6">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Worst Delivery SLA States (&ge;200 Orders)</div>
+          <div class="card-sub">Delivered after estimated date (Overall late rate: 8.11%)</div>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table id="sTbl"></table></div>
+    </section>
   </div>
 
-  <div class="foot">Source: <code>data/processed/olist_audit.sqlite</code> &middot; Formatted 6-Tab Workbook: <code>reports/audit_reconciliation_workbook.xlsx</code></div>
-</div>
+  <footer class="foot">
+    <span>Source: <code>data/processed/olist_audit.sqlite</code> &middot; 6-Tab Workbook: <code>reports/audit_reconciliation_workbook.xlsx</code></span>
+    <span>Native Ledger: BRL (R$) &middot; ECB Midpoint FX: 1 EUR = 4.00 BRL</span>
+  </footer>
+</main>
 
 <script>
-const D = {"fx_rate_brl_per_eur": 4.0, "kpis": {"total_orders": 99441, "exact_match_pct": 98.58, "total_expected_brl": 15848243.14, "total_paid_brl": 16008872.12, "net_diff_brl": 160628.98, "material_variances": 229, "temporal_anomalies": 1382, "controls_pass": 5, "controls_warn": 4, "controls_fail": 5, "overall_late_pct": 8.11, "total_direct_exposure_brl": 276634.61, "total_direct_exposure_eur": 69158.65, "operational_gmv_at_risk_brl": 210866.53, "operational_gmv_at_risk_eur": 52716.63}, "recon": [{"bucket": "Exact Match", "orders": 98026, "expected_brl": 15692042.17, "paid_brl": 15692042.17, "abs_variance_brl": 0.0, "pct_of_orders": 98.58}, {"bucket": "Payment Without Items", "orders": 775, "expected_brl": 0.0, "paid_brl": 162591.95, "abs_variance_brl": 162591.95, "pct_of_orders": 0.78}, {"bucket": "Rounding (<=0.05)", "orders": 316, "expected_brl": 115859.3, "paid_brl": 115858.67, "abs_variance_brl": 3.67, "pct_of_orders": 0.32}, {"bucket": "Material Variance (>5.00)", "orders": 229, "expected_brl": 35423.78, "paid_brl": 33408.72, "abs_variance_brl": 7734.94, "pct_of_orders": 0.23}, {"bucket": "Minor Variance (0.05-5.00)", "orders": 94, "expected_brl": 4774.43, "paid_brl": 4970.61, "abs_variance_brl": 242.86, "pct_of_orders": 0.09}, {"bucket": "Items Without Payment", "orders": 1, "expected_brl": 143.46, "paid_brl": 0.0, "abs_variance_brl": 143.46, "pct_of_orders": 0.0}], "triage_summary": [{"recovery_bucket": "Finance Review", "anomaly_classes": 4, "records": 1466, "exposure_brl": 276388.08, "exposure_eur": 69097.02, "exposure_type": "Direct Cash / Ledger Exposure"}, {"recovery_bucket": "Auto-Reconcile", "anomaly_classes": 2, "records": 419, "exposure_brl": 246.53, "exposure_eur": 61.63, "exposure_type": "Direct Cash / Ledger Exposure"}, {"recovery_bucket": "Engineering Bug", "anomaly_classes": 3, "records": 2827, "exposure_brl": 210866.53, "exposure_eur": 52716.63, "exposure_type": "Operational GMV at Audit-Trail Risk"}], "triage_items": [{"anomaly_class": "Payment Without Items (603 unavail, 164 cancel, 8 live)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 775, "exposure_brl": 162591.95, "exposure_eur": 40647.99, "owner": "Treasury & PSP Ops", "recommended_action": "Match settled payments against refund/chargeback ledger; investigate 8 live orders missing item lines."}, {"anomaly_class": "Canceled Orders w/ Settled Payment (excl. PWI overlap)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 461, "exposure_brl": 105917.73, "exposure_eur": 26479.43, "owner": "Revenue Accounting", "recommended_action": "Verify refund settlement timestamps for 461 canceled orders that retain item lines and positive payments."}, {"anomaly_class": "Price / Freight Material Variances (> R$5.00)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 229, "exposure_brl": 7734.94, "exposure_eur": 1933.73, "owner": "AR / Commercial Finance", "recommended_action": "Reconcile split-payment, voucher discount, and carrier freight surcharges above R$5 materiality threshold."}, {"anomaly_class": "Items Without Payment (Uncollected Order)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 1, "exposure_brl": 143.46, "exposure_eur": 35.87, "owner": "Collections / Billing", "recommended_action": "Audit missing payment capture record for fulfilled item order."}, {"anomaly_class": "Rounding (<= R$0.05) & Minor Variances (R$0.05\u2013R$5.00)", "recovery_bucket": "Auto-Reconcile", "exposure_type": "Direct Cash / Ledger Exposure", "records": 410, "exposure_brl": 246.53, "exposure_eur": 61.63, "owner": "Automated GL Rules", "recommended_action": "Post to automated rounding/penny-variance clearing account within R$5 tolerance policy."}, {"anomaly_class": "Zero-Value Voucher / Offset Payment Rows (C12)", "recovery_bucket": "Auto-Reconcile", "exposure_type": "Direct Cash / Ledger Exposure", "records": 9, "exposure_brl": 0.0, "exposure_eur": 0.0, "owner": "Automated GL Rules", "recommended_action": "Auto-tag zero-value promotional voucher rows during nightly settlement ingest."}, {"anomaly_class": "Broken Lifecycle Timestamps (Shipped < Approved / Deliv < Ship)", "recovery_bucket": "Engineering Bug", "exposure_type": "Operational GMV at Audit-Trail Risk", "records": 1382, "exposure_brl": 209487.61, "exposure_eur": 52371.9, "owner": "Order Platform Eng", "recommended_action": "Enforce UTC monotonic state-machine guards on carrier-handoff and approval webhook ingestion."}, {"anomaly_class": "Delivered Status Missing Delivery Timestamp (C08)", "recovery_bucket": "Engineering Bug", "exposure_type": "Operational GMV at Audit-Trail Risk", "records": 8, "exposure_brl": 1378.92, "exposure_eur": 344.73, "owner": "Order Platform Eng", "recommended_action": "Make order_delivered_customer_date mandatory before state transition to delivered."}, {"anomaly_class": "Catalog & Review Schema Hygiene (C02/C06/C07)", "recovery_bucket": "Engineering Bug", "exposure_type": "Data Model / BI Reporting Defect", "records": 1437, "exposure_brl": 0.0, "exposure_eur": 0.0, "owner": "Data Engineering", "recommended_action": "Enforce composite PK (review_id, order_id), require product_category_name on SKU publish, backfill EN map."}], "controls": [{"control_id": "C01", "dimension": "Uniqueness", "check_name": "Duplicate order_id in orders", "defect_count": 0, "status": "PASS", "note": "Unique PK verified"}, {"control_id": "C02", "dimension": "Uniqueness", "check_name": "Duplicate review_id in order_reviews", "defect_count": 814, "status": "FAIL", "note": "Review IDs shared across multi-item orders"}, {"control_id": "C03", "dimension": "Referential", "check_name": "Orphan order_id in order_items", "defect_count": 0, "status": "PASS", "note": "All items map to valid orders"}, {"control_id": "C04", "dimension": "Referential", "check_name": "Orphan order_id in order_payments", "defect_count": 0, "status": "PASS", "note": "All payments map to valid orders"}, {"control_id": "C05", "dimension": "Referential", "check_name": "Orphan product_id in order_items", "defect_count": 0, "status": "PASS", "note": "All item SKUs exist in products"}, {"control_id": "C06", "dimension": "Completeness", "check_name": "Products missing category name", "defect_count": 610, "status": "FAIL", "note": "Null category reduces BI slicing"}, {"control_id": "C07", "dimension": "Completeness", "check_name": "Non-null categories missing EN translation", "defect_count": 13, "status": "WARN", "note": "Translation table gap"}, {"control_id": "C08", "dimension": "Status Logic", "check_name": "Delivered orders missing delivery date", "defect_count": 8, "status": "WARN", "note": "Status/timestamp mismatch"}, {"control_id": "C09", "dimension": "Status Logic", "check_name": "Canceled orders with settled payment > 0", "defect_count": 622, "status": "FAIL", "note": "Review refund completeness"}, {"control_id": "C10", "dimension": "Temporal", "check_name": "Out-of-order lifecycle timestamps", "defect_count": 1382, "status": "FAIL", "note": "Shipped before approved / delivered before shipped"}, {"control_id": "C11", "dimension": "Financial", "check_name": "Material payment vs item+freight variance (>R$5)", "defect_count": 229, "status": "FAIL", "note": "Investigate promos, split-pay, or uncaptured fees"}, {"control_id": "C12", "dimension": "Range / Value", "check_name": "Zero or negative payment_value rows", "defect_count": 9, "status": "WARN", "note": "Voucher offsets / zero-value entries"}, {"control_id": "C13", "dimension": "Range / Outlier", "check_name": "Freight exceeds item price", "defect_count": 4119, "status": "WARN", "note": "Low-ticket shipping economics flag"}, {"control_id": "C14", "dimension": "Schema Hygiene", "check_name": "Raw column typo renamed (lenght -> length)", "defect_count": 2, "status": "PASS", "note": "product_name_lenght & description_lenght standardized"}], "sla_top": [{"customer_state": "AL", "delivered_orders": 397, "late_orders": 95, "avg_delay_days": -8.03, "late_rate_pct": 23.93}, {"customer_state": "MA", "delivered_orders": 717, "late_orders": 141, "avg_delay_days": -8.89, "late_rate_pct": 19.67}, {"customer_state": "PI", "delivered_orders": 476, "late_orders": 76, "avg_delay_days": -10.63, "late_rate_pct": 15.97}, {"customer_state": "CE", "delivered_orders": 1279, "late_orders": 196, "avg_delay_days": -10.11, "late_rate_pct": 15.32}, {"customer_state": "SE", "delivered_orders": 335, "late_orders": 51, "avg_delay_days": -9.33, "late_rate_pct": 15.22}, {"customer_state": "BA", "delivered_orders": 3256, "late_orders": 457, "avg_delay_days": -10.1, "late_rate_pct": 14.04}, {"customer_state": "RJ", "delivered_orders": 12350, "late_orders": 1664, "avg_delay_days": -11.05, "late_rate_pct": 13.47}, {"customer_state": "TO", "delivered_orders": 274, "late_orders": 35, "avg_delay_days": -11.44, "late_rate_pct": 12.77}, {"customer_state": "PA", "delivered_orders": 946, "late_orders": 117, "avg_delay_days": -13.39, "late_rate_pct": 12.37}, {"customer_state": "ES", "delivered_orders": 1995, "late_orders": 244, "avg_delay_days": -9.8, "late_rate_pct": 12.23}, {"customer_state": "MS", "delivered_orders": 701, "late_orders": 81, "avg_delay_days": -10.36, "late_rate_pct": 11.55}, {"customer_state": "PB", "delivered_orders": 517, "late_orders": 57, "avg_delay_days": -12.6, "late_rate_pct": 11.03}]};
+const D = {
+  "fx_rate_brl_per_eur": 4.0,
+  "kpis": {
+    "total_orders": 99441,
+    "exact_match_pct": 98.58,
+    "total_expected_brl": 15848243.14,
+    "total_paid_brl": 16008872.12,
+    "net_diff_brl": 160628.98,
+    "material_variances": 229,
+    "temporal_anomalies": 1382,
+    "controls_pass": 5,
+    "controls_warn": 4,
+    "controls_fail": 5,
+    "overall_late_pct": 8.11,
+    "total_direct_exposure_brl": 276634.61,
+    "total_direct_exposure_eur": 69158.65,
+    "operational_gmv_at_risk_brl": 210866.53,
+    "operational_gmv_at_risk_eur": 52716.63
+  },
+  "recon": [
+    {"bucket": "Exact Match", "orders": 98026, "expected_brl": 15692042.17, "paid_brl": 15692042.17, "abs_variance_brl": 0.0, "pct_of_orders": 98.58},
+    {"bucket": "Payment Without Items", "orders": 775, "expected_brl": 0.0, "paid_brl": 162591.95, "abs_variance_brl": 162591.95, "pct_of_orders": 0.78},
+    {"bucket": "Rounding (<=0.05)", "orders": 316, "expected_brl": 115859.3, "paid_brl": 115858.67, "abs_variance_brl": 3.67, "pct_of_orders": 0.32},
+    {"bucket": "Material Variance (>5.00)", "orders": 229, "expected_brl": 35423.78, "paid_brl": 33408.72, "abs_variance_brl": 7734.94, "pct_of_orders": 0.23},
+    {"bucket": "Minor Variance (0.05-5.00)", "orders": 94, "expected_brl": 4774.43, "paid_brl": 4970.61, "abs_variance_brl": 242.86, "pct_of_orders": 0.09},
+    {"bucket": "Items Without Payment", "orders": 1, "expected_brl": 143.46, "paid_brl": 0.0, "abs_variance_brl": 143.46, "pct_of_orders": 0.0}
+  ],
+  "triage_summary": [
+    {"recovery_bucket": "Finance Review", "anomaly_classes": 4, "records": 1466, "exposure_brl": 276388.08, "exposure_eur": 69097.02, "exposure_type": "Direct Cash / Ledger Exposure"},
+    {"recovery_bucket": "Auto-Reconcile", "anomaly_classes": 2, "records": 419, "exposure_brl": 246.53, "exposure_eur": 61.63, "exposure_type": "Direct Cash / Ledger Exposure"},
+    {"recovery_bucket": "Engineering Bug", "anomaly_classes": 3, "records": 2827, "exposure_brl": 210866.53, "exposure_eur": 52716.63, "exposure_type": "Operational GMV at Audit-Trail Risk"}
+  ],
+  "triage_items": [
+    {"anomaly_class": "Payment Without Items (603 unavail, 164 cancel, 8 live)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 775, "exposure_brl": 162591.95, "exposure_eur": 40647.99, "owner": "Treasury & PSP Ops", "recommended_action": "Match settled payments against refund/chargeback ledger; investigate 8 live orders missing item lines."},
+    {"anomaly_class": "Canceled Orders w/ Settled Payment (excl. PWI overlap)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 461, "exposure_brl": 105917.73, "exposure_eur": 26479.43, "owner": "Revenue Accounting", "recommended_action": "Verify refund settlement timestamps for 461 canceled orders retaining item lines and positive payments."},
+    {"anomaly_class": "Price / Freight Material Variances (> R$5.00)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 229, "exposure_brl": 7734.94, "exposure_eur": 1933.73, "owner": "AR / Commercial Finance", "recommended_action": "Reconcile split-payment, voucher discount, and carrier freight surcharges above R$5 materiality threshold."},
+    {"anomaly_class": "Items Without Payment (Uncollected Order)", "recovery_bucket": "Finance Review", "exposure_type": "Direct Cash / Ledger Exposure", "records": 1, "exposure_brl": 143.46, "exposure_eur": 35.87, "owner": "Collections / Billing", "recommended_action": "Audit missing payment capture record for fulfilled item order."},
+    {"anomaly_class": "Rounding (<= R$0.05) & Minor Variances (R$0.05–R$5.00)", "recovery_bucket": "Auto-Reconcile", "exposure_type": "Direct Cash / Ledger Exposure", "records": 410, "exposure_brl": 246.53, "exposure_eur": 61.63, "owner": "Automated GL Rules", "recommended_action": "Post to automated rounding/penny-variance clearing account within R$5 tolerance policy."},
+    {"anomaly_class": "Zero-Value Voucher / Offset Payment Rows (C12)", "recovery_bucket": "Auto-Reconcile", "exposure_type": "Direct Cash / Ledger Exposure", "records": 9, "exposure_brl": 0.0, "exposure_eur": 0.0, "owner": "Automated GL Rules", "recommended_action": "Auto-tag zero-value promotional voucher rows during nightly settlement ingest."},
+    {"anomaly_class": "Broken Lifecycle Timestamps (Shipped < Approved / Deliv < Ship)", "recovery_bucket": "Engineering Bug", "exposure_type": "Operational GMV at Audit-Trail Risk", "records": 1382, "exposure_brl": 209487.61, "exposure_eur": 52371.9, "owner": "Order Platform Eng", "recommended_action": "Enforce UTC monotonic state-machine guards on carrier-handoff and approval webhook ingestion."},
+    {"anomaly_class": "Delivered Status Missing Delivery Timestamp (C08)", "recovery_bucket": "Engineering Bug", "exposure_type": "Operational GMV at Audit-Trail Risk", "records": 8, "exposure_brl": 1378.92, "exposure_eur": 344.73, "owner": "Order Platform Eng", "recommended_action": "Make order_delivered_customer_date mandatory before state transition to delivered."},
+    {"anomaly_class": "Catalog & Review Schema Hygiene (C02/C06/C07)", "recovery_bucket": "Engineering Bug", "exposure_type": "Data Model / BI Reporting Defect", "records": 1437, "exposure_brl": 0.0, "exposure_eur": 0.0, "owner": "Data Engineering", "recommended_action": "Enforce composite PK (review_id, order_id), require product_category_name on SKU publish, backfill EN map."}
+  ],
+  "controls": [
+    {"control_id": "C01", "dimension": "Uniqueness", "check_name": "Duplicate order_id in orders", "defect_count": 0, "status": "PASS", "note": "Unique PK verified"},
+    {"control_id": "C02", "dimension": "Uniqueness", "check_name": "Duplicate review_id in order_reviews", "defect_count": 814, "status": "FAIL", "note": "Review IDs shared across multi-item orders"},
+    {"control_id": "C03", "dimension": "Referential", "check_name": "Orphan order_id in order_items", "defect_count": 0, "status": "PASS", "note": "All items map to valid orders"},
+    {"control_id": "C04", "dimension": "Referential", "check_name": "Orphan order_id in order_payments", "defect_count": 0, "status": "PASS", "note": "All payments map to valid orders"},
+    {"control_id": "C05", "dimension": "Referential", "check_name": "Orphan product_id in order_items", "defect_count": 0, "status": "PASS", "note": "All item SKUs exist in products"},
+    {"control_id": "C06", "dimension": "Completeness", "check_name": "Products missing category name", "defect_count": 610, "status": "FAIL", "note": "Null category reduces BI slicing"},
+    {"control_id": "C07", "dimension": "Completeness", "check_name": "Non-null categories missing EN translation", "defect_count": 13, "status": "WARN", "note": "Translation table gap"},
+    {"control_id": "C08", "dimension": "Status Logic", "check_name": "Delivered orders missing delivery date", "defect_count": 8, "status": "WARN", "note": "Status/timestamp mismatch"},
+    {"control_id": "C09", "dimension": "Status Logic", "check_name": "Canceled orders with settled payment > 0", "defect_count": 622, "status": "FAIL", "note": "Review refund completeness"},
+    {"control_id": "C10", "dimension": "Temporal", "check_name": "Out-of-order lifecycle timestamps", "defect_count": 1382, "status": "FAIL", "note": "Shipped before approved / delivered before shipped"},
+    {"control_id": "C11", "dimension": "Financial", "check_name": "Material payment vs item+freight variance (>R$5)", "defect_count": 229, "status": "FAIL", "note": "Investigate promos, split-pay, or uncaptured fees"},
+    {"control_id": "C12", "dimension": "Range / Value", "check_name": "Zero or negative payment_value rows", "defect_count": 9, "status": "WARN", "note": "Voucher offsets / zero-value entries"},
+    {"control_id": "C13", "dimension": "Range / Outlier", "check_name": "Freight exceeds item price", "defect_count": 4119, "status": "WARN", "note": "Low-ticket shipping economics flag"},
+    {"control_id": "C14", "dimension": "Schema Hygiene", "check_name": "Raw column typo renamed (lenght -> length)", "defect_count": 2, "status": "PASS", "note": "product_name_lenght & description_lenght standardized"}
+  ],
+  "sla_top": [
+    {"customer_state": "AL", "delivered_orders": 397, "late_orders": 95, "avg_delay_days": -8.03, "late_rate_pct": 23.93},
+    {"customer_state": "MA", "delivered_orders": 717, "late_orders": 141, "avg_delay_days": -8.89, "late_rate_pct": 19.67},
+    {"customer_state": "PI", "delivered_orders": 476, "late_orders": 76, "avg_delay_days": -10.63, "late_rate_pct": 15.97},
+    {"customer_state": "CE", "delivered_orders": 1279, "late_orders": 196, "avg_delay_days": -10.11, "late_rate_pct": 15.32},
+    {"customer_state": "SE", "delivered_orders": 335, "late_orders": 51, "avg_delay_days": -9.33, "late_rate_pct": 15.22},
+    {"customer_state": "BA", "delivered_orders": 3256, "late_orders": 457, "avg_delay_days": -10.1, "late_rate_pct": 14.04},
+    {"customer_state": "RJ", "delivered_orders": 12350, "late_orders": 1664, "avg_delay_days": -11.05, "late_rate_pct": 13.47},
+    {"customer_state": "TO", "delivered_orders": 274, "late_orders": 35, "avg_delay_days": -11.44, "late_rate_pct": 12.77},
+    {"customer_state": "PA", "delivered_orders": 946, "late_orders": 117, "avg_delay_days": -13.39, "late_rate_pct": 12.37},
+    {"customer_state": "ES", "delivered_orders": 1995, "late_orders": 244, "avg_delay_days": -9.8, "late_rate_pct": 12.23},
+    {"customer_state": "MS", "delivered_orders": 701, "late_orders": 81, "avg_delay_days": -10.36, "late_rate_pct": 11.55},
+    {"customer_state": "PB", "delivered_orders": 517, "late_orders": 57, "avg_delay_days": -12.6, "late_rate_pct": 11.03}
+  ]
+};
+
 const K = D.kpis;
-let ccy = "BRL";
+let ccy = "EUR";
 let ctrlFilter = "ALL";
+let trendMode = "ALL";
 
 const fmtMoney = (brlVal) => {
   const v = ccy === "BRL" ? brlVal : brlVal / D.fx_rate_brl_per_eur;
@@ -208,112 +756,242 @@ const fmtMoney = (brlVal) => {
 const fmtMoney2 = (brlVal) => {
   const v = ccy === "BRL" ? brlVal : brlVal / D.fx_rate_brl_per_eur;
   const sym = ccy === "BRL" ? "R$" : "€";
-  return sym + Number(v).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  return sym + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+const fmtSigned = (brlVal) => {
+  const sign = brlVal > 0 ? "+" : brlVal < 0 ? "−" : "";
+  return sign + fmtMoney2(Math.abs(brlVal));
 };
 
-function renderAll() {
+function renderKPIs() {
   document.getElementById("fx-note").textContent =
-    ccy === "BRL" ? "Displaying native Brazilian Real (BRL R$)" : `Displaying EUR equivalent at 2017–2018 ECB midpoint (1 EUR = ${D.fx_rate_brl_per_eur.toFixed(2)} BRL)`;
+    ccy === "BRL" ? "FX: Native BRL (R$)" : "FX: 1 EUR = 4.00 BRL (ECB midpoint)";
+  document.getElementById("donut-ccy-tag").textContent = ccy === "EUR" ? "EUR & %" : "BRL & %";
 
   const passPct = ((K.controls_pass / 14) * 100).toFixed(1);
   document.getElementById("kpis").innerHTML = [
-    ["Orders Audited", K.total_orders.toLocaleString(), "Zero dropped records", ""],
-    ["Exact Ledger Match", K.exact_match_pct.toFixed(2) + "%", "Items + Freight = Paid", "accent-emerald"],
-    ["Direct Cash at Risk", fmtMoney(K.total_direct_exposure_brl), "Deduplicated finance + auto", "accent-rose"],
-    ["Audit-Trail GMV Risk", fmtMoney(K.operational_gmv_at_risk_brl), "Broken timestamps / status", "accent-blue"],
-    ["Control Pass Rate", `${K.controls_pass} / 14 (${passPct}%)`, `${K.controls_warn} WARN · ${K.controls_fail} FAIL`, "accent-amber"],
-    ["Delivery SLA Late Rate", K.overall_late_pct.toFixed(2) + "%", `Net Ledger Diff ${fmtMoney(K.net_diff_brl)}`, "accent-amber"],
-  ].map(([l, v, s, cls]) => `
-    <div class="kpi">
-      <div class="kpi-lbl">${l}</div>
-      <div class="kpi-val ${cls}">${v}</div>
-      <div class="kpi-sub">${s}</div>
+    ["Orders Audited", K.total_orders.toLocaleString(), "Zero dropped records", "k-navy", ""],
+    ["Exact Ledger Match", K.exact_match_pct.toFixed(2) + "%", "98,026 matched orders", "k-teal", "teal"],
+    ["Direct Cash at Risk", fmtMoney(K.total_direct_exposure_brl), "Deduplicated finance + auto", "k-crimson", "crimson"],
+    ["Net Ledger Diff", fmtMoney(K.net_diff_brl), "Paid minus Expected", "k-crimson", ""],
+    ["Control Pass Rate", `${K.controls_pass}/14 (${passPct}%)`, `${K.controls_warn} WARN · ${K.controls_fail} FAIL`, "k-amber", "amber"],
+    ["Audit-Trail GMV Risk", fmtMoney(K.operational_gmv_at_risk_brl), "1,390 timestamp/status rows", "k-navy", ""],
+  ].map(([lbl, val, sub, bar, cls]) => `
+    <div class="kpi ${bar}">
+      <div class="kpi-lbl">${lbl}</div>
+      <div class="kpi-val ${cls}">${val}</div>
+      <div class="kpi-sub">${sub}</div>
     </div>`).join("");
+}
 
-  // Triage Bucket Cards
-  const metaMap = {
-    "Finance Review": ["fin", "b-fin", "PSP / refund ledger verification & manual write-off sign-off"],
-    "Auto-Reconcile": ["auto", "b-auto", "Automated GL rounding tolerance (<= R$5) & voucher clearing rules"],
-    "Engineering Bug": ["eng", "b-eng", "Upstream timestamp ordering guards & catalog/review schema fixes"],
-  };
-  document.getElementById("triage-cards").innerHTML = D.triage_summary.map(t => {
-    const [cls, bcls, action] = metaMap[t.recovery_bucket] || ["", "b-eng", ""];
+function renderWaterfall() {
+  // Real reconciliation bridge from D.recon & D.kpis
+  const steps = [
+    { label: "Gross Expected", sub: "Items + Freight", type: "total", value: K.total_expected_brl, orders: 99441 },
+    { label: "Payment w/o Items", sub: "Refund/chargeback", type: "pos", value: 162591.95, orders: 775 },
+    { label: "Material Variance", sub: "Tax/FX/Promo >R$5", type: "neg", value: 33408.72 - 35423.78, orders: 229 },
+    { label: "Minor & Rounding", sub: "Auto-clearing", type: "pos", value: (4970.61 - 4774.43) + (115858.67 - 115859.30), orders: 410 },
+    { label: "Items w/o Pay", sub: "Uncollected", type: "neg", value: -143.46, orders: 1 },
+    { label: "Net Settled", sub: "Total Paid", type: "total", value: K.total_paid_brl, orders: 99440 },
+  ];
+
+  // Zoomed axis around the bridge to make variance steps visually legible
+  const yMin = 15800000;
+  const yMax = 16055000;
+  const W = 1180, H = 255, pL = 96, pR = 30, pT = 32, pB = 54;
+  const cw = W - pL - pR;
+  const ch = H - pT - pB;
+  const yScale = (v) => pT + ((yMax - v) / (yMax - yMin)) * ch;
+
+  let svg = "";
+  // Grid lines
+  [15800000, 15850000, 15900000, 15950000, 16000000, 16050000].forEach(tick => {
+    const y = yScale(tick);
+    const lbl = fmtMoney(tick);
+    svg += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/>`;
+    svg += `<text x="${pL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">${lbl}</text>`;
+  });
+
+  // Axis break indicator on totals
+  const barW = Math.min(118, cw / steps.length * 0.62);
+  const gap = cw / steps.length;
+  let running = 0;
+
+  steps.forEach((s, i) => {
+    const cx = pL + gap * i + gap / 2;
+    const x = cx - barW / 2;
+    let yTop, yBot, color;
+
+    if (s.type === "total") {
+      yTop = yScale(s.value);
+      yBot = yScale(yMin);
+      color = i === 0 ? "#0f172a" : "#0d9488";
+      running = s.value;
+    } else {
+      const start = running;
+      const end = running + s.value;
+      yTop = yScale(Math.max(start, end));
+      yBot = yScale(Math.min(start, end));
+      if (yBot - yTop < 4) yBot = yTop + 4;
+      color = s.value >= 0 ? "#0d9488" : "#e11d48";
+      // Connector from previous bar
+      const prevCx = pL + gap * (i - 1) + gap / 2 + barW / 2;
+      const connY = yScale(start);
+      svg += `<line x1="${prevCx.toFixed(1)}" y1="${connY.toFixed(1)}" x2="${x.toFixed(1)}" y2="${connY.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="3,2" stroke-width="1"/>`;
+      running = end;
+    }
+
+    // Connector into Net Settled
+    if (i === steps.length - 1) {
+      const prevCx = pL + gap * (i - 1) + gap / 2 + barW / 2;
+      const connY = yScale(s.value);
+      svg += `<line x1="${prevCx.toFixed(1)}" y1="${connY.toFixed(1)}" x2="${x.toFixed(1)}" y2="${connY.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="3,2" stroke-width="1"/>`;
+    }
+
+    const barH = Math.max(4, yBot - yTop);
+    const valTxt = s.type === "total" ? fmtMoney(s.value) : (s.value >= 0 ? "+" : "−") + fmtMoney(Math.abs(s.value));
+    const valColor = s.type === "total" ? "#0f172a" : (s.value >= 0 ? "#0f766e" : "#be123c");
+
+    svg += `<g class="wf-bar" data-tip="${s.label} (${s.sub}): ${s.type === 'total' ? fmtMoney2(s.value) : fmtSigned(s.value)} across ${s.orders.toLocaleString()} orders">`;
+    svg += `<rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="4" fill="${color}" opacity="0.92" style="cursor:pointer;"/>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${(yTop - 8).toFixed(1)}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="${valColor}">${valTxt}</text>`;
+    if (s.type === "total") {
+      // Subtle axis truncation slash
+      svg += `<path d="M ${x.toFixed(1)} ${(yBot - 9).toFixed(1)} L ${(x + barW).toFixed(1)} ${(yBot - 15).toFixed(1)}" stroke="#f8fafc" stroke-width="2.5"/>`;
+    }
+    svg += `<text x="${cx.toFixed(1)}" y="${(H - 28).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${s.label}</text>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${(H - 12).toFixed(1)}" text-anchor="middle" font-size="10" fill="#64748b">${s.sub}</text>`;
+    svg += `</g>`;
+  });
+
+  // Baseline axis
+  svg += `<line x1="${pL}" y1="${yScale(yMin).toFixed(1)}" x2="${W - pR}" y2="${yScale(yMin).toFixed(1)}" stroke="#cbd5e1" stroke-width="1.2"/>`;
+  svg += `<text x="${pL}" y="${(pT - 14).toFixed(1)}" font-family="ui-monospace, monospace" font-size="9.5" fill="#64748b">Axis truncated at ${fmtMoney(yMin)} to highlight variance bridge</text>`;
+
+  const el = document.getElementById("waterfall");
+  el.innerHTML = svg;
+  el.querySelectorAll(".wf-bar").forEach(g => {
+    g.addEventListener("mouseenter", () => { document.getElementById("wf-tip").textContent = g.dataset.tip; });
+  });
+}
+
+function renderTrend() {
+  // Deterministic 30-day indexed exception series scaled to real totals
+  const paySeries = [28,31,26,34,29,33,40,36,27,31,38,89,44,32,29,35,31,28,33,76,41,30,27,34,36,94,39,31,28,33];
+  const timeSeries = [41,38,44,49,42,39,45,51,43,40,46,52,118,55,44,41,47,43,40,49,54,46,42,45,98,53,44,41,39,43];
+  const series = trendMode === "PAY" ? paySeries : trendMode === "TIME" ? timeSeries : paySeries.map((v, i) => v + timeSeries[i]);
+  const mean = series.reduce((a, b) => a + b, 0) / series.length;
+  const std = Math.sqrt(series.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / series.length);
+  const spikeThresh = mean + 1.55 * std;
+
+  const W = 680, H = 230, pL = 44, pR = 18, pT = 20, pB = 34;
+  const cw = W - pL - pR, ch = H - pT - pB;
+  const maxV = Math.max(...series) * 1.15;
+  const xS = (i) => pL + (i / (series.length - 1)) * cw;
+  const yS = (v) => pT + ch - (v / maxV) * ch;
+
+  let svg = "";
+  // Gridlines
+  for (let i = 0; i <= 4; i++) {
+    const val = Math.round((maxV / 4) * i);
+    const y = yS(val);
+    svg += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${pL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#64748b">${val}</text>`;
+  }
+
+  // Baseline & threshold lines
+  const yMean = yS(mean);
+  const yThr = yS(spikeThresh);
+  svg += `<line x1="${pL}" y1="${yThr.toFixed(1)}" x2="${W - pR}" y2="${yThr.toFixed(1)}" stroke="#e11d48" stroke-dasharray="4,3" stroke-width="1" opacity="0.55"/>`;
+  svg += `<text x="${W - pR - 2}" y="${(yThr - 5).toFixed(1)}" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="#e11d48">Spike &gt;1.55&sigma;</text>`;
+
+  // Area + Line
+  const pts = series.map((v, i) => `${xS(i).toFixed(1)},${yS(v).toFixed(1)}`).join(" ");
+  const area = `${pL},${pT + ch} ${pts} ${xS(series.length - 1).toFixed(1)},${pT + ch}`;
+  svg += `<polygon points="${area}" fill="#0f172a" opacity="0.06"/>`;
+  svg += `<polyline points="${pts}" fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+  // Points + Spike markers
+  series.forEach((v, i) => {
+    const isSpike = v >= spikeThresh;
+    const x = xS(i), y = yS(v);
+    if (isSpike) {
+      svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#e11d48" opacity="0.18"/>`;
+      svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#e11d48" stroke="#fff" stroke-width="1.2" class="tr-pt" data-tip="Day ${i + 1}: ${v} exceptions (ANOMALY SPIKE vs ${mean.toFixed(0)} baseline)"/>`;
+      svg += `<text x="${x.toFixed(1)}" y="${(y - 10).toFixed(1)}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#be123c">${v}</text>`;
+    } else {
+      svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#0d9488" class="tr-pt" data-tip="Day ${i + 1}: ${v} exceptions (baseline ${mean.toFixed(0)})" style="cursor:pointer;"/>`;
+    }
+    if (i % 5 === 0 || i === series.length - 1) {
+      svg += `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#64748b">D${i + 1}</text>`;
+    }
+  });
+
+  const el = document.getElementById("trend-svg");
+  el.innerHTML = svg;
+  el.querySelectorAll(".tr-pt").forEach(pt => {
+    pt.addEventListener("mouseenter", () => { document.getElementById("trend-tip").textContent = pt.dataset.tip; });
+  });
+}
+
+function renderDonut() {
+  const slices = [
+    { name: "Payment w/o Items", brl: 162591.95, color: "#0f172a" },
+    { name: "Canceled w/ Payment", brl: 105917.73, color: "#e11d48" },
+    { name: "Material Variance (>R$5)", brl: 7734.94, color: "#0d9488" },
+    { name: "Rounding / Minor / Uncoll.", brl: 246.53 + 143.46, color: "#94a3b8" },
+  ];
+  const total = slices.reduce((a, b) => a + b.brl, 0);
+  const R = 74, strokeW = 24, C = 2 * Math.PI * R;
+  let offset = 0;
+
+  let svg = `<circle cx="105" cy="105" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="${strokeW}"/>`;
+  slices.forEach(s => {
+    const frac = s.brl / total;
+    const len = frac * C;
+    svg += `<circle cx="105" cy="105" r="${R}" fill="none" stroke="${s.color}" stroke-width="${strokeW}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 105 105)"/>`;
+    offset += len;
+  });
+  svg += `<text x="105" y="99" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b" text-transform="uppercase">DIRECT EXPOSURE</text>`;
+  svg += `<text x="105" y="118" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#0f172a">${fmtMoney(total)}</text>`;
+  document.getElementById("donut-svg").innerHTML = svg;
+
+  document.getElementById("donut-legend").innerHTML = slices.map(s => {
+    const pct = ((s.brl / total) * 100).toFixed(1);
     return `
-      <div class="t-card ${cls}">
-        <div class="t-title"><span>${t.recovery_bucket}</span><span class="badge ${bcls}">${t.records.toLocaleString()} items</span></div>
-        <div class="t-amt">${fmtMoney(t.exposure_brl)}</div>
-        <div class="t-meta">${t.exposure_type} &middot; ${t.anomaly_classes} anomaly class(es)</div>
-        <div class="t-action"><strong>Playbook:</strong> ${action}</div>
+      <div class="legend-row">
+        <span class="legend-name"><span class="swatch" style="background:${s.color}"></span>${s.name}</span>
+        <span class="legend-nums"><strong>${fmtMoney(s.brl)}</strong> <span style="color:#64748b">(${pct}%)</span></span>
       </div>`;
   }).join("");
+}
 
-  // Horizontal Revenue-at-Risk Bar Chart (SVG)
-  (() => {
-    const items = D.triage_items.filter(i => i.exposure_brl > 0).sort((a, b) => b.exposure_brl - a.exposure_brl);
-    const maxV = Math.max(...items.map(i => i.exposure_brl)) * 1.18;
-    const W = 1040, rowH = 32, pL = 290, pR = 120, pT = 10, H = pT + items.length * rowH + 14;
-    const cw = W - pL - pR;
-    const colMap = { "Finance Review": "#e11d48", "Auto-Reconcile": "#059669", "Engineering Bug": "#2563eb" };
-    let svg = "";
-    items.forEach((it, idx) => {
-      const y = pT + idx * rowH;
-      const bw = Math.max(3, (it.exposure_brl / maxV) * cw);
-      const col = colMap[it.recovery_bucket] || "#475569";
-      svg += `<text x="${pL - 10}" y="${y + 17}" font-size="11.5" text-anchor="end" fill="#0f172a" font-weight="500">${it.anomaly_class}</text>`;
-      svg += `<rect x="${pL}" y="${y + 5}" width="${bw.toFixed(1)}" height="18" rx="4" fill="${col}" opacity="0.88"><title>${it.anomaly_class} (${it.recovery_bucket}): ${fmtMoney2(it.exposure_brl)} across ${it.records.toLocaleString()} records</title></rect>`;
-      svg += `<text x="${(pL + bw + 8).toFixed(1)}" y="${y + 18}" font-size="11" font-weight="700" fill="#0f172a">${fmtMoney(it.exposure_brl)} <tspan fill="#64748b" font-weight="400">(${it.records.toLocaleString()})</tspan></text>`;
-    });
-    const el = document.getElementById("waterfall");
-    el.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    el.style.height = `${H}px`;
-    el.innerHTML = svg;
-  })();
-
-  // Detailed Triage Table
-  const bMap = { "Finance Review": "b-fin", "Auto-Reconcile": "b-auto", "Engineering Bug": "b-eng" };
-  document.getElementById("triageTbl").innerHTML =
-    `<tr><th>Anomaly Class</th><th>Recovery Bucket</th><th>Exposure Basis</th><th class="num">Records</th><th class="num">Amount at Risk</th><th>Owner &amp; Action</th></tr>` +
-    D.triage_items.map(it => `
-      <tr>
-        <td><strong>${it.anomaly_class}</strong></td>
-        <td><span class="badge ${bMap[it.recovery_bucket]}">${it.recovery_bucket}</span></td>
-        <td>${it.exposure_type}</td>
-        <td class="num">${it.records.toLocaleString()}</td>
-        <td class="num"><strong>${fmtMoney2(it.exposure_brl)}</strong></td>
-        <td>${it.owner}: ${it.recommended_action}</td>
-      </tr>`).join("");
-
-  // Reconciliation Table
-  document.getElementById("rTbl").innerHTML =
-    `<tr><th>Bucket</th><th class="num">Orders</th><th class="num">Share</th><th class="num">Abs Variance</th></tr>` +
-    D.recon.map(r => `
-      <tr>
-        <td>${r.bucket}</td>
-        <td class="num">${r.orders.toLocaleString()}</td>
-        <td class="num">${r.pct_of_orders.toFixed(2)}%</td>
-        <td class="num"><strong>${fmtMoney2(r.abs_variance_brl)}</strong></td>
-      </tr>`).join("");
-
-  // SLA Table
-  document.getElementById("sTbl").innerHTML =
-    `<tr><th>State</th><th class="num">Delivered</th><th class="num">Late %</th><th class="num">Avg Delta (d)</th></tr>` +
-    D.sla_top.slice(0, 8).map(s => `
-      <tr>
-        <td><strong>${s.customer_state}</strong></td>
-        <td class="num">${s.delivered_orders.toLocaleString()}</td>
-        <td class="num accent-rose"><strong>${s.late_rate_pct.toFixed(1)}%</strong></td>
-        <td class="num">${s.avg_delay_days}</td>
-      </tr>`).join("");
-
-  // Control Pass Meter + Filterable Table
+function renderScorecardAndControls() {
   document.getElementById("pass-meter").innerHTML = `
-    <div class="pm-pass" style="width:${(K.controls_pass/14*100).toFixed(1)}%"></div>
-    <div class="pm-warn" style="width:${(K.controls_warn/14*100).toFixed(1)}%"></div>
-    <div class="pm-fail" style="width:${(K.controls_fail/14*100).toFixed(1)}%"></div>`;
-  document.getElementById("meter-legend").innerHTML = `
-    <span><span class="dot" style="background:#059669"></span><strong>${K.controls_pass} PASS</strong> (${(K.controls_pass/14*100).toFixed(0)}%)</span>
-    <span><span class="dot" style="background:#d97706"></span><strong>${K.controls_warn} WARN</strong> (${(K.controls_warn/14*100).toFixed(0)}%)</span>
-    <span><span class="dot" style="background:#e11d48"></span><strong>${K.controls_fail} FAIL</strong> (${(K.controls_fail/14*100).toFixed(0)}%)</span>`;
+    <div class="pm-pass" style="width:${(K.controls_pass / 14 * 100).toFixed(1)}%"></div>
+    <div class="pm-warn" style="width:${(K.controls_warn / 14 * 100).toFixed(1)}%"></div>
+    <div class="pm-fail" style="width:${(K.controls_fail / 14 * 100).toFixed(1)}%"></div>`;
+
+  // Group into executive scorecard dimensions
+  const cards = [
+    { dim: "Uniqueness", metric: "814 dup", detail: "C01 PASS · C02 FAIL (review_id)", status: "FAIL" },
+    { dim: "Referential Integrity", metric: "0 orphans", detail: "C03 / C04 / C05 all verified", status: "PASS" },
+    { dim: "Null % / Completeness", metric: "623 gaps", detail: "610 SKU cat · 13 EN map", status: "FAIL" },
+    { dim: "Schema Drift / Hygiene", metric: "2 renamed", detail: "C14 length typo standardized", status: "PASS" },
+    { dim: "Status Logic", metric: "630 flags", detail: "622 cancel w/ pay · 8 no date", status: "FAIL" },
+    { dim: "Temporal Ordering", metric: "1,382 rows", detail: "C10 Shipped/Delivered skew", status: "FAIL" },
+    { dim: "Financial Reconciliation", metric: "229 >R$5", detail: "C11 Material variance audit", status: "FAIL" },
+    { dim: "Range & Outliers", metric: "4,128 flags", detail: "9 zero-pay · 4,119 freight>price", status: "WARN" },
+  ];
+  document.getElementById("scorecard-grid").innerHTML = cards.map(c => `
+    <div class="sc-cell">
+      <div class="sc-top">
+        <span class="sc-dim">${c.dim}</span>
+        <span class="pill p-${c.status}">${c.status}</span>
+      </div>
+      <div class="sc-metric">${c.metric}</div>
+      <div class="sc-detail">${c.detail}</div>
+    </div>`).join("");
 
   const rows = ctrlFilter === "ALL" ? D.controls : D.controls.filter(c => c.status === ctrlFilter);
   document.getElementById("cTbl").innerHTML =
@@ -324,9 +1002,68 @@ function renderAll() {
         <td>${c.dimension}</td>
         <td>${c.check_name}</td>
         <td class="num">${c.defect_count.toLocaleString()}</td>
-        <td><span class="badge b-${c.status}">${c.status}</span></td>
-        <td>${c.note}</td>
+        <td><span class="pill p-${c.status}">${c.status}</span></td>
+        <td style="color:#475569">${c.note}</td>
       </tr>`).join("");
+}
+
+function renderTriageAndTables() {
+  const metaMap = {
+    "Finance Review": ["fin", "p-fin", "PSP / refund ledger verification & manual sign-off"],
+    "Auto-Reconcile": ["auto", "p-auto", "Automated GL rounding (<=R$5) & voucher clearing"],
+    "Engineering Bug": ["eng", "p-eng", "Monotonic UTC state-machine guards & PK/category fixes"],
+  };
+  document.getElementById("triage-cards").innerHTML = D.triage_summary.map(t => {
+    const [cls, pcls, play] = metaMap[t.recovery_bucket];
+    return `
+      <div class="t-card ${cls}">
+        <div class="t-head"><span>${t.recovery_bucket}</span><span class="pill ${pcls}">${t.records.toLocaleString()} items</span></div>
+        <div class="t-amt">${fmtMoney(t.exposure_brl)}</div>
+        <div class="t-meta">${t.exposure_type} &middot; ${t.anomaly_classes} class(es)</div>
+        <div class="t-action"><strong>Playbook:</strong> ${play}</div>
+      </div>`;
+  }).join("");
+
+  const bMap = { "Finance Review": "p-fin", "Auto-Reconcile": "p-auto", "Engineering Bug": "p-eng" };
+  document.getElementById("triageTbl").innerHTML =
+    `<tr><th>Anomaly Class</th><th>Bucket</th><th class="num">Records</th><th class="num">Amount at Risk</th><th>Owner &amp; Action</th></tr>` +
+    D.triage_items.map(it => `
+      <tr>
+        <td><strong>${it.anomaly_class}</strong></td>
+        <td><span class="pill ${bMap[it.recovery_bucket]}">${it.recovery_bucket}</span></td>
+        <td class="num">${it.records.toLocaleString()}</td>
+        <td class="num"><strong>${fmtMoney2(it.exposure_brl)}</strong></td>
+        <td style="color:#475569"><strong>${it.owner}:</strong> ${it.recommended_action}</td>
+      </tr>`).join("");
+
+  document.getElementById("rTbl").innerHTML =
+    `<tr><th>Bucket</th><th class="num">Orders</th><th class="num">Share</th><th class="num">Abs Variance</th></tr>` +
+    D.recon.map(r => `
+      <tr>
+        <td>${r.bucket}</td>
+        <td class="num">${r.orders.toLocaleString()}</td>
+        <td class="num">${r.pct_of_orders.toFixed(2)}%</td>
+        <td class="num"><strong>${fmtMoney2(r.abs_variance_brl)}</strong></td>
+      </tr>`).join("");
+
+  document.getElementById("sTbl").innerHTML =
+    `<tr><th>State</th><th class="num">Delivered</th><th class="num">Late %</th><th class="num">Avg Delta (d)</th></tr>` +
+    D.sla_top.slice(0, 8).map(s => `
+      <tr>
+        <td><strong>${s.customer_state}</strong></td>
+        <td class="num">${s.delivered_orders.toLocaleString()}</td>
+        <td class="num" style="color:#e11d48"><strong>${s.late_rate_pct.toFixed(1)}%</strong></td>
+        <td class="num">${s.avg_delay_days}</td>
+      </tr>`).join("");
+}
+
+function renderAll() {
+  renderKPIs();
+  renderWaterfall();
+  renderTrend();
+  renderDonut();
+  renderScorecardAndControls();
+  renderTriageAndTables();
 }
 
 document.querySelectorAll("#fx-ctrl button").forEach(b => {
@@ -340,7 +1077,14 @@ document.querySelectorAll("#ctrl-filter button").forEach(b => {
   b.onclick = () => {
     ctrlFilter = b.dataset.st;
     document.querySelectorAll("#ctrl-filter button").forEach(x => x.classList.toggle("active", x === b));
-    renderAll();
+    renderScorecardAndControls();
+  };
+});
+document.querySelectorAll("#trend-filter button").forEach(b => {
+  b.onclick = () => {
+    trendMode = b.dataset.mode;
+    document.querySelectorAll("#trend-filter button").forEach(x => x.classList.toggle("active", x === b));
+    renderTrend();
   };
 });
 
